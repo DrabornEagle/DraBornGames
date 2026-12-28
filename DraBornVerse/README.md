@@ -78,9 +78,9 @@ WebGL 2 destekli modern tarayıcı veya Android 8+ ve güncel Android System Web
 
 İlk sürüm, 160 × 160 × 64 blokluk sabit bir dünyada arkadaş grupları için tasarlandı. Seviye ve görev sistemi mevcut. Yaratık simülasyonunu bağlı oyunculardan biri yürütür. Rekabetçi hile önleme, e-posta ile anahtar kurtarma ve sınırsız dünya desteği yoktur.
 
-Launcher, otomatik testlerden geçen [istemci paketlerini](https://github.com/DrabornEagle/DraBornVerse/tree/client) denetler. İstediğin zaman **Güncellemeleri denetle** düğmesine basabilirsin. Küçük ekranlarda dönen oklar simgesini kullan. Dosyalar doğrulanınca web’de **Şimdi yenile** seçeneğine dokun. Android’de uygulamayı tamamen kapatıp aç. Yerel Android kabuğu değiştiğinde [yeni APK](https://github.com/DrabornEagle/DraBornVerse/releases/latest) ayrıca kurulur.
+Tarayıcı güncellemeleri oyunla aynı web klasöründen alır. Android başlatıcısı [istemci paketlerini](https://github.com/DrabornEagle/DraBornVerse/tree/client) denetler. İstediğin zaman **Güncellemeleri denetle** düğmesine basabilirsin. Küçük ekranlarda dönen oklar simgesini kullan. Dosyalar doğrulanınca web’de **Şimdi yenile** seçeneğine dokun. Android’de uygulamayı tamamen kapatıp aç. Yerel Android kabuğu değiştiğinde [yeni APK](https://github.com/DrabornEagle/DraBornVerse/releases/latest) ayrıca kurulur.
 
-[İmzalı APK özeti](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk.sha256) · [Web dosyaları](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornVerse) · [Sunucu sağlık kontrolü](https://drabornverse.draborneagle.workers.dev/health)
+[İmzalı APK özeti](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk.sha256) · [Web dosyaları](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornVerse) · [Sunucu sağlık kontrolü](https://drabornverse.draborneagle.workers.dev/health)
 
 </details>
 

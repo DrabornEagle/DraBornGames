@@ -41,7 +41,10 @@ Tarayıcıda ve Android'de çalışan, çevrimiçi voksel hayatta kalma + MMORPG
 
 ```bash
 pkg install nodejs git
-git clone https://github.com/DrabornEagle/DraBornCraft && cd DraBornCraft
+git clone --filter=blob:none --sparse https://github.com/DrabornEagle/DraBornGames.git
+cd DraBornGames
+git sparse-checkout set DraBornCraft
+cd DraBornCraft
 npm install
 npm run dev          # telefonda http://localhost:8080 adresini aç
 ```
@@ -57,8 +60,10 @@ npm start            # çıkan bağlantıyı Expo Go (SDK 59) ile aç
 
 1. `version.json` içinde `build` sayısını bir artır, istersen `version` değerini de değiştir.
 2. Uygulama kabuğu (`app/`) değiştiyse `androidCode` değerini de bir artır.
-3. GitHub'da **Actions → Sürüm yayınla → Run workflow**. Kabuk değiştiyse APK kutusunu işaretle.
-4. Web için oluşan `web` paketini DrabornEagle_Web deposundaki `DraBornCraft` klasörüne kopyala.
+3. `DraBornGames/DraBornCraft` içinde `npm test` ve `node scripts/release.mjs` çalıştır. `yayin/` altındaki dosyalar güncelleme paketidir. Sürümü ve dosya özetlerini kontrol et.
+4. `release/web/` içeriğini DrabornEagle_Web deposundaki `DraBornGames/DraBornCraft/` klasörüne kopyala.
+
+Önceden kurulu Android sürümleri için bağımsız DraBornCraft deposundaki yayın kanalı korunur. Eski APK iş akışı yalnızca bu depoda etkin. Yeni bir kabuk gerektiğinde oradaki **Sürüm yayınla** iş akışında APK seçeneğini kullan.
 
 Android uygulaması açılışta yeni sürümü kendisi görür: yalnızca oyun değiştiyse yaklaşık 1 MB'lık paketi indirir, kabuk değiştiyse yeni APK'yı indirip kurulum ekranını açar.
 

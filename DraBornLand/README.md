@@ -44,7 +44,9 @@ Güncel Termux, Node.js 22.12+ ve WebGL 2 destekleyen bir tarayıcı kullan. Pro
 pkg update
 pkg install git nodejs-lts
 cd "$HOME"
-git clone https://github.com/DrabornEagle/DraBornLand.git
+git clone --filter=blob:none --sparse https://github.com/DrabornEagle/DraBornGames.git
+cd DraBornGames
+git sparse-checkout set DraBornLand
 cd DraBornLand
 npm ci
 npm test
@@ -57,21 +59,21 @@ Telefonda http://localhost:5173 adresini aç. Düzenlediğin dosyalar otomatik y
 
 [Android imzalama, GitHub Actions ve APK yayınlama](android/README.md) kılavuzu ilk kurulum ve sürüm artırma adımlarını içerir. Başlatıcı GitHub Releases üzerindeki en yeni kararlı etiketi denetler. Android kurulum onayı ister. Mevcut uygulamayı kaldırmadan güncelle.
 
-Web paketini aktarmak için iki depoyu yan yana tut. Oyunun test edilen değişikliklerini kaydedip gönderdikten sonra oyun dizininden çalıştır.
+Web sürümünü GitHub’da güncellemek için DrabornEagle_Web deposundaki **DraBornLand web sync** iş akışını başlatabilirsin. Elle aktarım için DraBornGames ve DrabornEagle_Web depolarını yan yana tut. Oyunun test edilen değişikliklerini kaydedip gönderdikten sonra oyun dizininden çalıştır.
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/DrabornEagle/DrabornEagle_Web.git ../DrabornEagle_Web
-git -C ../DrabornEagle_Web sparse-checkout set DraBornLand
+git clone --depth 1 --filter=blob:none --sparse https://github.com/DrabornEagle/DrabornEagle_Web.git ../../DrabornEagle_Web
+git -C ../../DrabornEagle_Web sparse-checkout set DraBornGames/DraBornLand
 ```
 
 Sonraki yayınlarda yalnızca şu adımlar gerekir.
 
 ```bash
-git -C ../DrabornEagle_Web pull --ff-only
+git -C ../../DrabornEagle_Web pull --ff-only
 npm ci && npm test && npm run build
 node scripts/web.mjs
-cd ../DrabornEagle_Web
-git add DraBornLand
+cd ../../DrabornEagle_Web
+git add DraBornGames/DraBornLand
 git diff --cached --stat
 git commit -m "DraBorn Land web sürümünü güncelle"
 git push origin main

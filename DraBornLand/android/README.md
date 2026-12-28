@@ -6,6 +6,8 @@ Android 8.0 veya daha yeni bir sürüm, güncel Android System WebView ve WebGL 
 
 ## Telefondan sürüm çıkarma
 
+Bu bölüm, mevcut Android kullanıcılarına hizmet veren bağımsız DraBornLand deposunun yayın sürecini anlatır. DraBornGames içindeki test iş akışı APK yayımlamaz. Yerel derleme için aşağıdaki komutları `DraBornGames/DraBornLand` klasöründe çalıştırabilirsin.
+
 Derleme GitHub'ın Linux makinesinde yapılır. Telefonda Android SDK gerekmez. Depo yöneticisi ilk kurulumda özel yedeği güvenli bir yerde saklamalıdır. Yedek ZIP hem imza anahtarını hem parolasını içerir. Dosyayı koda, yayınlara veya sohbet eklerine koymayın.
 
 Termux'ta yöneticinin kendi GitHub oturumuyla aşağıdaki adımları bir kez uygulayın. Örnek, yedeğin telefonun İndirilenler klasöründe olduğunu varsayar.

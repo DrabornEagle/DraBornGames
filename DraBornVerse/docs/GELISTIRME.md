@@ -2,30 +2,30 @@
 
 ## Telefondan çalışma
 
-1. GitHub mobil tarayıcısında [kaynak depoyu](https://github.com/DrabornEagle/DraBornVerse) aç. Küçük düzenlemeler için GitHub dosya düzenleyicisini kullan. Birden çok dosyayı düzenlemek için [github.dev](https://github.dev/DrabornEagle/DraBornVerse) kullanılabilir.
+1. Mobil tarayıcıdan [DraBornGames içindeki DraBornVerse klasörünü](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse) aç. Birden çok dosyayı [github.dev](https://github.dev/DrabornEagle/DraBornGames/tree/main/DraBornVerse) ile düzenleyebilirsin.
 2. `src/content.js` içinden sınıfları, silahları ve tarifleri düzenle. `src/world.js` araziyi, mağaraları ve görevleri üretir. Görsel parçalar `src/models.js` ve `src/terrain.js` içindedir.
-3. Değişikliği ayrı dalda dene. Hazır olduğunda `main` dalına birleştir. İstemci kaynakları değişince [DraBornVerse client](https://github.com/DrabornEagle/DraBornVerse/actions/workflows/client.yml) otomatik test ve derleme yapar. Elle çalıştırmak için aynı sayfada **Run workflow** seçeneği bulunur.
-4. Başarılı çalıştırma, paket dosyalarını `client` dalına gönderir. Başlatıcıların tanıdığı yayın bu daldır. Yeni bir APK gerekmiyorsa yeniden imzalama gerekmez.
+3. Değişikliği ayrı dalda dene. `DraBornGames/DraBornVerse` içinden `npm ci`, `npm test` ve `npm run build` çalıştır. Test edilen değişikliği `main` dalına birleştir.
+4. Web için güncel kaynaktan derlediğin `dist/` içeriğini aşağıdaki web klasörüne aktar. Kurulu Android uygulamaları bağımsız DraBornVerse deposunun `client` dalını izler. Bu kanalın iş akışı ilgili depoda çalışır.
 
 ## Güncellemeler
 
 | Konum | Rolü |
 | --- | --- |
-| [main](https://github.com/DrabornEagle/DraBornVerse/tree/main) | Kaynak kodu, Android kabuğu ve otomatik testler |
+| [main](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse) | Kaynak kodu, Android kabuğu ve otomatik testler |
 | [client](https://github.com/DrabornEagle/DraBornVerse/tree/client) | İstemci, sürüm bilgisi ve her dosyanın SHA-256 özeti |
 | [packages](https://github.com/DrabornEagle/DraBornVerse/tree/packages) | İmzalı APK, özet ve sertifika doğrulamalı yayın işi |
-| [DrabornEagle_Web/DraBornVerse](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornVerse) | Yeni ziyaretçinin aldığı ilk sürüm ve Service Worker |
+| [DrabornEagle_Web/DraBornGames/DraBornVerse](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornVerse) | Yeni ziyaretçinin aldığı ilk sürüm ve Service Worker |
 | [GitHub Releases](https://github.com/DrabornEagle/DraBornVerse/releases) | Oyuncuların indireceği sürümler |
 
 Web, açılışta ve launcher açıkken on dakikada bir kontrol eder. Android açılışta kontrol eder ve indirdiği sürümü sonraki açılışta kullanır. GitHub önbellekleri farklı zamanlarda yenilenebilir. Bir dosya sürüm listesiyle uyuşmuyorsa o paket etkinleştirilmez. Bir sonraki denetimde tekrar denenir. Sağlama özeti, indirilen dosyaların GitHub’daki listeyle tutarlılığını denetler. Depoya yazma yetkisini ve iş akışlarını korumak gerekir.
 
 Elle denetim için launcher’daki **Güncellemeleri denetle** düğmesini kullan. Web’de `public/sw.js` doğrulama bittiğinde yanıt verir. Android v0.1.1 sürümünde aynı işlemi `ClientStore.update()` yapar. Eski Android v0.1 kabuğu oyun dosyalarını açılışta alabilir. Elle indirme desteği için yeni APK’yı kur. `client.json` içindeki `code` alanı gereken en düşük Android kabuk sürümüdür. `androidCode` dağıtılan APK’nın sürüm kodudur.
 
-Web sitesinin ilk yükleme dosyalarını yenilemek için son `dist/` içeriğini web deposunda yalnızca `DraBornVerse/` içine aktar. Özellikle `sw.js` değiştiğinde bunu yap. Web deposunun kendi Pages iş akışı yayını üstlenir. Cloudflare sunucu değişiklikleri ayrı dağıtılır.
+Web sitesinin ilk yükleme dosyalarını yenilemek için son `dist/` içeriğini web deposunda yalnızca `DraBornGames/DraBornVerse/` içine aktar. Özellikle `sw.js` değiştiğinde bunu yap. Web deposunun kendi Pages iş akışı yayını üstlenir. Cloudflare sunucu değişiklikleri ayrı dağıtılır.
 
 ## Yerel geliştirme
 
-Node.js 24 ve npm ile depo kökünde çalış.
+Node.js 24 ve npm ile `DraBornGames/DraBornVerse` dizininde çalış.
 
 ```sh
 npm ci
@@ -33,7 +33,7 @@ npm test
 npm run dev
 ```
 
-Tarayıcıda <http://localhost:5173/DraBornVerse/> açılır. Varsayılan çevrim içi hedef canlı sunucudur. İzole bir oyun sunucusu için ilk terminalde `npm run local` çalıştır. İkinci terminalde çıktıda yazan adresi sonundaki eğik çizgi olmadan `VITE_REALM` değişkenine ver.
+Tarayıcıda <http://localhost:5173/> açılır. Varsayılan çevrim içi hedef canlı sunucudur. İzole bir oyun sunucusu için ilk terminalde `npm run local` çalıştır. İkinci terminalde çıktıda yazan adresi sonundaki eğik çizgi olmadan `VITE_REALM` değişkenine ver.
 
 ```sh
 VITE_REALM=http://127.0.0.1:8787 npm run dev
