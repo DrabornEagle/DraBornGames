@@ -1,0 +1,25 @@
+name: Verify and import DraBornCraft release
+on:
+  push:
+    branches: [import/draborngames-v073-craft]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'DrabornEagle/DraBornGames'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import only the pinned Android artifact into the migration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=DraBornCraft/yayin/DraBornCraft.apk
+          test ! -e "$file" || exit 0
+          mkdir -p DraBornCraft/yayin
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/DrabornEagle/DraBornCraft/b5b7a9e36db58ddd1ef9d8aca23338832ef05222/yayin/DraBornCraft.apk' -o "$file"
+          echo "e8447b48eeebe46dbc37c509b91d8261559dbc4b8cb504c1048b7c58ffcef504  $file" | sha256sum --check
+          git add --force -- "$file"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified DraBornCraft v0.1 release for the games migration'
+          git push origin HEAD:refs/heads/import/draborngames-v073-craft
