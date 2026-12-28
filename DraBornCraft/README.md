@@ -11,8 +11,8 @@ Tarayıcıda ve Android'de çalışan, çevrimiçi voksel hayatta kalma + MMORPG
 | ![Kartalkale](docs/kale.jpg) | ![Ay Canavarı](docs/ay.jpg) |
 | ![Boss](docs/boss.jpg) | ![Harita](docs/harita.jpg) |
 
-- **Web:** https://www.draborneagle.com/DraBornCraft
-- **Android:** [DraBornCraft.apk](https://github.com/DrabornEagle/DraBornCraft/raw/HEAD/yayin/DraBornCraft.apk)
+- **Web:** https://www.draborneagle.com/DraBornGames/DraBornCraft
+- **Android:** [DraBornCraft.apk](https://github.com/DrabornEagle/DraBornGames/raw/main/DraBornCraft/yayin/DraBornCraft.apk)
 
 ## Oyunda neler var
 

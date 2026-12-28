@@ -10,7 +10,7 @@ p.on('pageerror', (e) => console.error('PAGE', e))
 p.on('console', (msg) => {
   if (msg.type() !== 'debug') console.log(msg.type(), msg.text().slice(0, 900))
 })
-await p.goto('http://localhost:5173/DraBornVerse/')
+await p.goto('http://localhost:5173/')
 const snap = async (n) => {
   await p.waitForTimeout(500)
   await p.screenshot({ path: './out/' + n + '.jpg', quality: 91 })

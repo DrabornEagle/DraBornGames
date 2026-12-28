@@ -3,7 +3,7 @@ const android = location.hostname === 'appassets.androidplatform.net'
 const installed = import.meta.env.PROD ? __BUILD_ID__ : null
 async function latest(signal) {
   const r = await fetch(
-    'https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/client.json?m=' +
+    (android ? 'https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/' : './') + 'client.json?m=' +
       Math.floor(Date.now() / 60000),
     { cache: 'no-store', signal },
   )
@@ -41,7 +41,7 @@ async function download(signal) {
 export async function checkUpdates() {
   modal(
     'Güncellemeler',
-    '<div class="stack"><div id="patch" role="status">GitHub sürümü denetleniyor…</div><div class="loading"></div></div>',
+    '<div class="stack"><div id="patch" role="status">Oyun sürümü denetleniyor…</div><div class="loading"></div></div>',
     { tag: 'DraBornVerse • v0.1.1' },
   )
   const el = $('#patch')
@@ -58,7 +58,7 @@ export async function checkUpdates() {
     if (!installed)
       return result(
         'Geliştirme sürümü',
-        'GitHub bağlantısı doğrulandı. Güncellemeler yayımlanmış istemcide uygulanır.',
+        'Güncelleme bağlantısı doğrulandı. Güncellemeler yayımlanmış istemcide uygulanır.',
         btn('close', 'Tamam'),
       )
     if (data.build === installed)

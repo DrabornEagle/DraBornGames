@@ -3,7 +3,7 @@
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { build } from '../game/build.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.join(root, 'yayin'), web = path.join(root, 'release/web'), ver = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8'));
 await build(); fs.mkdirSync(web, { recursive: true }); fs.mkdirSync(out, { recursive: true }); fs.copyFileSync(path.join(root, 'game/dist/index.html'), path.join(out, 'game.html')); fs.copyFileSync(path.join(root, 'game/dist/index.html'), path.join(web, 'index.html'));
-const base = 'https://github.com/DrabornEagle/DraBornCraft/raw/HEAD/yayin/', info = f => { const p = path.join(out, f); if (!fs.existsSync(p)) return undefined; const b = fs.readFileSync(p); return { url: base + f, size: b.length, md5: crypto.createHash('md5').update(b).digest('hex') }; };
+const base = 'https://github.com/DrabornEagle/DraBornGames/raw/main/DraBornCraft/yayin/', info = f => { const p = path.join(out, f); if (!fs.existsSync(p)) return undefined; const b = fs.readFileSync(p); return { url: base + f, size: b.length, md5: crypto.createHash('md5').update(b).digest('hex') }; };
 // shell: bu oyun paketinin çalışması için gereken en düşük Android sürüm kodu
 const man = { version: ver.version, build: ver.build, androidCode: ver.androidCode, shell: ver.shell || 1, game: info('game.html'), apk: info('DraBornCraft.apk') };
 // Kabuk sürümü artıp APK yenilenmediyse telefonlar eski APK'yı tekrar tekrar indirirdi

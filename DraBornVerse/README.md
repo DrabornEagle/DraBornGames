@@ -1,16 +1,16 @@
 <div align="center">
 
-<a href="https://www.draborneagle.com/DraBornVerse/"><img src="docs/gallery/home.jpg" width="100%" alt="DraBornVerse • Auralis’te Şafak Çağı" /></a>
+<a href="https://www.draborneagle.com/DraBornGames/DraBornVerse/"><img src="docs/gallery/home.jpg" width="100%" alt="DraBornVerse • Auralis’te Şafak Çağı" /></a>
 
 <br/><br/>
 
-<a href="https://www.draborneagle.com/DraBornVerse/"><img src="https://img.shields.io/badge/WEB-HEMEN%20OYNA-ffc452?style=for-the-badge&amp;labelColor=2a1b18" alt="Tarayıcıda oyna" /></a>
+<a href="https://www.draborneagle.com/DraBornGames/DraBornVerse/"><img src="https://img.shields.io/badge/WEB-HEMEN%20OYNA-ffc452?style=for-the-badge&amp;labelColor=2a1b18" alt="Tarayıcıda oyna" /></a>
 <a href="https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk"><img src="https://img.shields.io/badge/ANDROID-APK%20%C4%B0ND%C4%B0R-edc789?style=for-the-badge&amp;logo=android&amp;logoColor=edc789&amp;labelColor=2a1b18" alt="Android APK indir" /></a>
 <a href="https://github.com/DrabornEagle/DraBornVerse/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/%C5%9EAFAK%20KANATLARI-v0.1.1-ee8564?style=for-the-badge&amp;labelColor=2a1b18" alt="Sürüm notları" /></a>
 
 ### Güneş batmadan köprüden geç. Dişay doğduğunda gökyüzünü izle.
 
-**[Web’de oyna](https://www.draborneagle.com/DraBornVerse/)**　 · 　**[Android v0.1.1 indir](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk)**　 · 　**[Geliştirici rehberi](docs/GELISTIRME.md)**
+**[Web’de oyna](https://www.draborneagle.com/DraBornGames/DraBornVerse/)**　 · 　**[Android v0.1.1 indir](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk)**　 · 　**[Geliştirici rehberi](docs/GELISTIRME.md)**
 
 </div>
 

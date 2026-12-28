@@ -454,7 +454,7 @@ function route(a) {
       )
     case 'link':
     case 'copy': {
-      const text = a === 'copy' ? id : 'https://www.draborneagle.com/DraBornWorld/?oda=' + id
+      const text = a === 'copy' ? id : 'https://www.draborneagle.com/DraBornGames/DraBornWorld/?oda=' + id
       const fallback = () => {
         const input = document.createElement('input')
         input.value = text

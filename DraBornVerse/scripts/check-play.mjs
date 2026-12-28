@@ -26,7 +26,7 @@ const shot = async (n) => {
   await p.screenshot({ path: 'out/' + n + '.jpg', quality: 90 })
 }
 try {
-  await p.goto(process.env.GAME_URL || 'http://localhost:5173/DraBornVerse/', {
+  await p.goto(process.env.GAME_URL || 'http://localhost:5173/', {
     waitUntil: 'domcontentloaded',
   })
   await click('settings')

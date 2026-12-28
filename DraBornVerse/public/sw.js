@@ -1,7 +1,7 @@
 // Cache a complete, hash-checked release before switching any player over.
 const root = self.registration.scope
-const source = 'https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/'
-const prefix = 'drabornverse-'
+const source = root
+const prefix = 'dkd-verse-web-'
 const meta = () => caches.open(prefix + 'meta')
 const localVersion = async () => (await (await meta()).match(root + 'active'))?.text()
 const check = async () => {

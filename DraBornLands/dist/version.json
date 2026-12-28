@@ -2,7 +2,7 @@
  "name": "DraBornLands",
  "version": "0.1.0",
  "code": 1,
- "build": "3c664fc5ddeb",
+ "build": "575925d07445",
  "built": 1798270086721,
  "notes": [
   {
@@ -27,8 +27,8 @@
    "h": "21b5234d34c48502a888b39f5a63c2a0f4e151bc4bf8495584f417c1ca490e37"
   },
   "app.js": {
-   "s": 93637,
-   "h": "472fe7d98a8b16c4d1d521947912474e629436c12d60d25d5506763e19047725"
+   "s": 93470,
+   "h": "7de5b36906991f8da31fb36eb1119531158de1c99006a56483e9a59924387389"
   },
   "fonts/cinzel-latin-700-normal.woff2": {
    "s": 15220,
@@ -95,8 +95,8 @@
    "h": "e6a2771ff59745bb9af4a2ee96137c46fe28fd1606a7a1dbcf9109c1ffb7c682"
   },
   "index.html": {
-   "s": 2003,
-   "h": "04dfa9921e8ec0417e4e54bd0b64053bb1280ff25101048fe86311194b5a4324"
+   "s": 2083,
+   "h": "da88521ea360e23c6ff7d36b285b3170381cc7586c7160debcae01c726c50e9b"
   },
   "js/chunk-4J4JOPIN.js": {
    "s": 5228,
@@ -159,8 +159,8 @@
    "h": "6c08d9beafaa6bbf06e86ffd4d1f9c004e673c615c5588828966c91fb99babab"
   },
   "sw.js": {
-   "s": 1855,
-   "h": "0a6cbfa64b7f84e19c08b86a7b96faa10d994f2baf5860144e20a7c2dc74d56d"
+   "s": 1867,
+   "h": "d43d92e27e8314aa2938a62005f813110cff97a83c145bdd8938145434b46feb"
   },
   "tex/albedo.webp": {
    "s": 1597142,

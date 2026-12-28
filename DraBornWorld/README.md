@@ -6,7 +6,7 @@
 
 **AY KIRIĞI &nbsp; · &nbsp; v0.1 &nbsp; · &nbsp; Android ve Web**
 
-[**Tarayıcıda oyna**](https://www.draborneagle.com/DraBornWorld/) &nbsp; • &nbsp; [**İmzalı APK indir**](https://github.com/DrabornEagle/DraBornWorld/raw/refs/heads/main/release/DraBornWorld-v0.1.apk) &nbsp; • &nbsp; [**Kaynak ZIP**](https://github.com/DrabornEagle/DraBornWorld/archive/refs/heads/main.zip)
+[**Tarayıcıda oyna**](https://www.draborneagle.com/DraBornGames/DraBornWorld/) &nbsp; • &nbsp; [**İmzalı APK indir**](https://github.com/DrabornEagle/DraBornGames/raw/refs/heads/main/DraBornWorld/release/DraBornWorld-v0.1.apk) &nbsp; • &nbsp; [**Kaynak ZIP**](https://github.com/DrabornEagle/DraBornGames/archive/refs/heads/main.zip)
 
 ![Ay Kırığı kapak çizimi](web/valley.webp)
 
@@ -64,13 +64,13 @@ Termux'ta temiz bir klasöre kaynak ZIP'i aç. Aşağıdaki komutlar mevcut bir 
 pkg install -y nodejs-lts curl unzip
 mkdir -p "$HOME/DraBornWorld"
 cd "$HOME/DraBornWorld"
-curl -fL https://github.com/DrabornEagle/DraBornWorld/archive/refs/heads/main.zip -o DraBornWorld-main.zip
-unzip -n DraBornWorld-main.zip
-cd DraBornWorld-main
+curl -fL https://github.com/DrabornEagle/DraBornGames/archive/refs/heads/main.zip -o DraBornGames-main.zip
+unzip -n DraBornGames-main.zip
+cd DraBornGames-main/DraBornWorld
 node server/dev.js
 ```
 
-Chrome'da [127.0.0.1:8080](http://127.0.0.1:8080/) adresini aç. `web/` altında düzenleme yapıp tarayıcıyı yenile. Tekrar başlatmak için `cd "$HOME/DraBornWorld/DraBornWorld-main" && node server/dev.js` yeterli. Geliştirme sunucusu yalnızca telefondan erişime açıktır. Çevrimiçi mod gerçek oda sunucusuna bağlanır.
+Chrome'da [127.0.0.1:8080](http://127.0.0.1:8080/) adresini aç. `web/` altında düzenleme yapıp tarayıcıyı yenile. Tekrar başlatmak için `cd "$HOME/DraBornWorld/DraBornGames-main/DraBornWorld" && node server/dev.js` yeterli. Geliştirme sunucusu yalnızca telefondan erişime açıktır. Çevrimiçi mod gerçek oda sunucusuna bağlanır.
 
 ## Proje yapısı
 
@@ -90,6 +90,6 @@ Her oda ayrı bir Cloudflare Durable Object kullanır. SQLite üzerinde blok de�
 
 Sunucu testleri için desteklenen Linux ortamında Node.js 22 veya 24 ile `npm ci && npm test` çalıştır. Miniflare testleri geçici bir sunucu açar. `npm run build:server` komutu `dist/worker.mjs` üretir. İlk dağıtımda SQLite sınıfı `WorldRoom`, bağlama adı `ROOMS`, geçiş etiketi `dbw-v1` ve uyumluluk tarihi `2025-10-01` kullanılır. Sonraki sürümlerde aynı bağlamayı koru. Sunucu adresi değişirse web istemcisi ve Android izin listesini beraber güncelle.
 
-Web yayını için `web/` içeriğini [DrabornEagle_Web/DraBornWorld](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornWorld) altında tut. Yeni sürümde `sw.js` içindeki önbellek adını değiştir. Android derlemesi için SDK 36 ve Build Tools 36.0.0 bulunan bir derleme ortamında `ANDROID_HOME`, `DBW_STORE` ve `DBW_STORE_PASS` ortam değişkenlerini tanımlayıp `bash android/build.sh` çalıştır. Depoya imza anahtarı veya parolası ekleme. Anahtar takma adı `drabornworld`.
+Web yayını için `web/` içeriğini [DrabornEagle_Web/DraBornGames/DraBornWorld](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornWorld) altında tut. Yeni sürümde `sw.js` içindeki önbellek adını değiştir. Android derlemesi için SDK 36 ve Build Tools 36.0.0 bulunan bir derleme ortamında `ANDROID_HOME`, `DBW_STORE` ve `DBW_STORE_PASS` ortam değişkenlerini tanımlayıp `bash android/build.sh` çalıştır. Depoya imza anahtarı veya parolası ekleme. Anahtar takma adı `drabornworld`.
 
 [Three.js, Bungee ve Nunito Sans lisansları](web/licenses.txt) · DraBornEagle

@@ -1,4 +1,4 @@
-const cacheName = 'dbw-0.1-1'
+const cacheName = 'dbw-games-0.1-2'
 const files = [
   './',
   'index.html',

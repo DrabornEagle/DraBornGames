@@ -8,8 +8,8 @@ import * as IntentLauncher from 'expo-intent-launcher';
 import EMBEDDED from './assets/version.json';
 
 const SOURCES = [
-  'https://github.com/DrabornEagle/DraBornCraft/raw/HEAD/yayin/manifest.json',
-  'https://www.draborneagle.com/DraBornCraft/manifest.json',
+  'https://github.com/DrabornEagle/DraBornGames/raw/main/DraBornCraft/yayin/manifest.json',
+  'https://www.draborneagle.com/DraBornGames/DraBornCraft/manifest.json',
 ];
 
 const dir = new Directory(Paths.document, 'oyun');

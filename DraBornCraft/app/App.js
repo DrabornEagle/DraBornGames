@@ -11,7 +11,7 @@ import { WebView } from 'react-native-webview';
 
 import * as updater from './updater';
 
-const BASE = 'https://www.draborneagle.com/DraBornCraft/';
+const BASE = 'https://www.draborneagle.com/DraBornGames/DraBornCraft/';
 const HAPTIC = { light: 'Light', medium: 'Medium', heavy: 'Heavy' };
 
 SplashScreen.preventAutoHideAsync().catch(() => {});

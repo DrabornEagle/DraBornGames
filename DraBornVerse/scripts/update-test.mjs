@@ -10,11 +10,11 @@ try {
   p.on('console', (m) => {
     if (m.type() === 'error') console.log(m.text().slice(0, 185))
   })
-  const root = process.env.GAME_URL || 'https://www.draborneagle.com/DraBornVerse/'
+  const root = process.env.GAME_URL || 'https://www.draborneagle.com/DraBornGames/DraBornVerse/'
   await p.goto(root)
   const rev = await p.evaluate(async () => {
     let r = await fetch(
-      'https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/client.json?m=' +
+      './client.json?m=' +
         Math.floor(Date.now() / 60000),
     )
     return (await r.json()).build

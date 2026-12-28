@@ -2,7 +2,7 @@
 
 **v0.1 · Android sürüm kodu 1** — Bir dünyada en fazla beş kişinin oynayabildiği Türkçe voxel hayatta kalma ve rol yapma oyunu. Web istemcisi Three.js kullanır. Android paketi aynı içeriği çevrimdışı da çalıştırır.
 
-[Tarayıcıda oyna](https://www.draborneagle.com/DraBornLand/) · [Android APK](https://github.com/DrabornEagle/DraBornLand/releases/latest) · [Sunucu durumu](https://drabornland.draborneagle.workers.dev/health)
+[Tarayıcıda oyna](https://www.draborneagle.com/DraBornGames/DraBornLand/) · [Android APK](https://github.com/DrabornEagle/DraBornLand/releases/latest) · [Sunucu durumu](https://drabornland.draborneagle.workers.dev/health)
 
 ![Ay Kırığı vadisi](public/valley.webp)
 
