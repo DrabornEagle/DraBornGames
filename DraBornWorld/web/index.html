@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#09213a" />
+    <meta
+      name="description"
+      content="DraBornWorld • Beş kişiye kadar çevrimiçi voxel macerası. Arkadaşlarınla inşa et, beş biyomu keşfet ve Ay Canavarı’na meydan oku."
+    />
+    <title>DraBornWorld • Ay Kırığı</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="preload" href="valley.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="world" hidden></canvas>
+    <main id="home">
+      <div class="landscape"></div>
+      <div class="motes"></div>
+      <div class="corner">
+        <button class="square" data-action="sound" title="Ses" aria-label="Ses"></button
+        ><button class="square" data-action="full" title="Tam ekran" aria-label="Tam ekran"></button
+        ><button class="square" data-action="settings" title="Ayarlar" aria-label="Ayarlar"></button>
+      </div>
+      <section class="title">
+        <h1 aria-label="DraBornWorld">
+          <span class="top" data-name="DraBorn">DraBorn</span
+          ><span class="bottom" data-name="World">World</span>
+        </h1>
+        <div class="season"><i></i>AY KIRIĞI<i></i></div>
+        <div class="menu">
+          <button id="online" class="cta gold" data-action="online">
+            <span data-icon="group"></span>Çevrimiçi oyna<span data-icon="next"></span>
+          </button>
+          <button class="cta blue" data-action="solo">
+            <span data-icon="person"></span>Tek oyunculu<span data-icon="next"></span>
+          </button>
+          <button class="help" data-action="guide"><span data-icon="guide"></span>Nasıl oynanır?</button>
+        </div>
+      </section>
+      <footer>
+        <div><strong>v0.1</strong><b></b> DraBornEagle</div>
+        <a
+          id="android"
+          href="https://github.com/DrabornEagle/DraBornWorld/blob/main/release/DraBornWorld-v0.1.apk?raw=true"
+          ><span data-icon="download"></span>Android APK</a
+        >
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="status" class="glass">
+        <div class="line"><b id="level"></b><em id="health"></em></div>
+        <div class="bar"><i id="hp"></i></div>
+        <div class="bar"><i id="hunger"></i></div>
+        <div class="bar"><i id="xp"></i></div>
+      </div>
+      <div id="compass" class="glass"></div>
+      <div class="corner">
+        <button data-action="room" class="square" id="peers" aria-label="Oda kodu"></button
+        ><button class="square" data-action="chat" id="chat" aria-label="Sohbet"></button
+        ><button class="square" data-action="pause" aria-label="Menü"></button>
+      </div>
+      <button id="objective" class="glass" data-action="quest"></button>
+      <div id="boss" class="glass" hidden></div>
+      <div id="aim"></div>
+      <div id="target"></div>
+      <button id="talk" data-action="talk" class="gold" hidden></button>
+      <div id="hot"></div>
+      <div id="touch">
+        <div id="move"><i></i></div>
+        <div id="actions">
+          <button data-hold="jump" class="round" aria-label="Zıpla"></button>
+          <button data-hold="dig" class="round" aria-label="Kır veya saldır"></button>
+          <button data-hold="put" class="round" aria-label="Blok yerleştir"></button>
+          <button data-hold="down" class="round" aria-label="Alçal" hidden></button>
+        </div>
+      </div>
+      <div id="messages"></div>
+    </div>
+    <div id="shade" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

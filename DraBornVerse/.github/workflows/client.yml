@@ -1,0 +1,25 @@
+name: DraBornVerse client
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**','public/**','index.html','package*.json','scripts/build.mjs','vite.config.js','.github/workflows/client.yml']
+permissions:
+  contents: write
+concurrency:
+  group: client
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Publish tested client
+        run: bash scripts/publish.sh

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#211614" />
+    <title>DraBornVerse • Şafak Çağı</title>
+    <meta
+      name="description"
+      content="Auralis’te kendi kaleni kur, dostlarınla keşfe çık ve Dişay doğmadan hazırlan. Beş kişilik çevrim içi voxel macerası."
+    />
+    <link rel="icon" href="./crest.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preload" href="./valley.webp" as="image" />
+  </head>
+  <body>
+    <main id="home">
+      <div class="valley"></div>
+      <div class="shade"></div>
+      <div id="embers"></div>
+      <header>
+        <button class="profile" data-act="character">
+          <span id="portrait"></span><span id="who"></span><i data-lucide="chevron-down"></i>
+        </button>
+        <nav>
+          <button class="round" title="Müzik" aria-label="Müzik" data-act="sound"></button
+          ><button class="round" title="Ayarlar" aria-label="Ayarlar" data-act="settings">
+            <i data-lucide="settings"></i></button
+          ><button data-act="account" class="glass" id="login"></button>
+        </nav>
+      </header>
+      <div class="dock">
+        <div class="brand" aria-label="DraBornVerse">
+          <svg class="wings" viewBox="0 0 260 92" aria-hidden="true">
+            <defs>
+              <linearGradient id="gold" x2="0" y2="1">
+                <stop stop-color="#fff4c2" />
+                <stop offset=".5" stop-color="#ffce62" />
+                <stop offset="1" stop-color="#b76020" />
+              </linearGradient>
+              <g id="wing">
+                <path d="M115 48 93 25 6 9 26 27 86 36Z" />
+                <path d="m110 51-37-12-42-7 18 14 37 2 24 7Z" />
+                <path d="m108 58-48-8 17 12 28-1 12 8Z" />
+                <path d="m114 39-5-18 12 13 2 25-12-10 2-5Z" />
+              </g>
+            </defs>
+            <g fill="url(#gold)">
+              <use href="#wing" />
+              <use href="#wing" transform="translate(260 0) scale(-1 1)" />
+              <path d="m130 1 6 14-6 11-6-11zm-6 27 6 5 6-5v22l18-13-12 18-12 35-12-35-12-18 18 13z" />
+            </g>
+            <path fill="#e5ffff" d="m130 40 4 15-4 20-4-20z" />
+          </svg>
+          <h1>DraBorn</h1>
+          <div class="verse"><b></b>Verse<b></b></div>
+        </div>
+        <div class="choices">
+          <button data-act="start" class="gilded big">
+            <i data-lucide="swords"></i>Maceraya Başla<i data-lucide="chevron-right"></i>
+          </button>
+          <div class="pair">
+            <button class="glass" data-act="character"><i data-lucide="shield-user"></i>Karakter</button
+            ><button class="glass" data-act="friends"><i data-lucide="users-round"></i>Arkadaşlar</button>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <span id="server"><em></em>Bağlanıyor…</span
+        ><span class="links"
+          ><button data-act="download"><i data-lucide="download"></i> Android</button
+          ><button data-act="update" aria-label="Güncellemeleri denetle">
+            <i data-lucide="refresh-cw"></i><span class="checkText">Güncellemeleri denetle</span></button
+          ><button data-act="news"><i data-lucide="scroll-text"></i> Sürüm notları</button
+          ><span>v0.1.1</span></span
+        >
+      </footer>
+    </main>
+    <section id="stage" hidden>
+      <div id="hud">
+        <div class="vitals">
+          <div id="avatar"></div>
+          <div class="gauges">
+            <div id="lv"></div>
+            <div class="bar life"><b></b><span></span></div>
+            <div class="bar hunger"><b></b></div>
+            <div class="bar xp"><b></b></div>
+          </div>
+        </div>
+        <div id="info"></div>
+        <div id="boss"></div>
+        <div id="quest"></div>
+        <div class="actions">
+          <button data-act="map" title="Harita (M)"><i data-lucide="map"></i></button
+          ><button data-act="inventory" title="Çanta (E)"><i data-lucide="backpack"></i></button
+          ><button data-act="craft" title="Üret (C)"><i data-lucide="hammer"></i></button
+          ><button data-act="menu" title="Menü (Esc)"><i data-lucide="menu"></i></button>
+        </div>
+        <button id="flight" hidden data-act="flight" aria-pressed="false">
+          <i data-lucide="feather"></i><span>Uç</span>
+        </button>
+        <div id="labels"></div>
+        <div id="hurt"></div>
+        <div id="cross"></div>
+        <button id="talk" data-act="interact" hidden></button>
+        <div id="belt"></div>
+        <div id="hint">
+          WASD • Yürü　Boşluk • Zıpla　Sol tık • Vur / Kaz　Sağ tık • Yerleştir　F • Konuş　V • Kamera
+        </div>
+        <div id="mobile">
+          <div id="stick"><b></b></div>
+          <button class="descend" hidden data-hold="descend" aria-label="Alçal">
+            <i data-lucide="arrow-down"></i>
+          </button>
+          <button class="hit" data-hold="attack" aria-label="Vur"><i data-lucide="swords"></i></button
+          ><button class="hop" data-hold="jump" aria-label="Zıpla"><i data-lucide="arrow-up"></i></button
+          ><button class="place" data-hold="place" aria-label="Yerleştir"><i data-lucide="box"></i></button>
+        </div>
+      </div>
+    </section>
+    <div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true"></section></div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

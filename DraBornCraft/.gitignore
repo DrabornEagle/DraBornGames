@@ -1,0 +1,16 @@
+node_modules/
+game/dist/
+.wrangler/
+.expo/
+app/android/
+app/ios/
+app/assets/game.html
+*.keystore
+*.jks
+*.p12
+.env*
+*.log
+.DS_Store
+
+app/assets/version.json
+release/

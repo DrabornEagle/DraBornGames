@@ -1,0 +1,41 @@
+# Telefondan sürüm çıkarmak için: GitHub → Actions → "Sürüm yayınla" → Run workflow
+# Depo ayarlarında iki sır gerekir: DBC_KEYSTORE_B64 (imza dosyasının base64 hali) ve DBC_KEYSTORE_PASS
+name: Sürüm yayınla
+on:
+  workflow_dispatch:
+    inputs:
+      apk: { description: 'APK da derlensin (yalnızca uygulama kabuğu değiştiyse gerekir)', type: boolean, default: false }
+      notes: { description: 'Sürüm notu', type: string, default: '' }
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm test
+      - if: inputs.apk
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - if: inputs.apk
+        env: { DBC_KEYSTORE_B64: '${{ secrets.DBC_KEYSTORE_B64 }}', DBC_KEYSTORE_PASS: '${{ secrets.DBC_KEYSTORE_PASS }}' }
+        run: |
+          echo "$DBC_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/dbc.jks"
+          export DBC_KEYSTORE="$RUNNER_TEMP/dbc.jks"
+          (cd app && npm ci) && bash app/scripts/apk.sh
+      - run: node scripts/release.mjs
+      - name: yayin/ klasörünü repoya yükle (Launcher güncellemeyi buradan alır)
+        env: { NOTES: '${{ inputs.notes }}' }
+        run: |
+          VER=$(node -p "const v=require('./version.json');'v'+v.version+' (paket '+v.build+')'")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yayin
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git commit -m "Yayın $VER" -m "$NOTES"
+          git push
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: release/web }

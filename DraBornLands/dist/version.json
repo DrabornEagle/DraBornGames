@@ -1,0 +1,182 @@
+{
+ "name": "DraBornLands",
+ "version": "0.1.0",
+ "code": 1,
+ "build": "3c664fc5ddeb",
+ "built": 1798270086721,
+ "notes": [
+  {
+   "v": "0.1",
+   "d": "26 Aralık 2026",
+   "t": "Kartalların Doğuşu",
+   "l": [
+    "12 farklı diyar: çöl, kış, yağmur ormanı, kiraz vadisi, kristal vadi, yanardağ ve daha fazlası",
+    "6 kahraman sınıfı, 18 özel yetenek, seviye ve özellik sistemi",
+    "6 dev boss: Karabora, Ay Canavarı, Ayazkanat, Kum Yutan, Ağ Ana, Kor Dev",
+    "Her gece doğup yaklaşan Ay Canavarı ve meteor yağmurları",
+    "Çevrimiçi dünyalar, arkadaş listesi ve tek dokunuşla katılma",
+    "Hayatta Kalma, Yaratıcı ve Eğlence modları",
+    "204 üretim tarifi, 282 eşya, +10’a kadar yükseltme",
+    "Kendini güncelleyen Launcher"
+   ]
+  }
+ ],
+ "files": {
+  "app.css": {
+   "s": 47881,
+   "h": "21b5234d34c48502a888b39f5a63c2a0f4e151bc4bf8495584f417c1ca490e37"
+  },
+  "app.js": {
+   "s": 93637,
+   "h": "472fe7d98a8b16c4d1d521947912474e629436c12d60d25d5506763e19047725"
+  },
+  "fonts/cinzel-latin-700-normal.woff2": {
+   "s": 15220,
+   "h": "62c1866b9a65f00698d0bce828612eab8fd7fb3de6be8d3ff431889873d231c1"
+  },
+  "fonts/cinzel-latin-900-normal.woff2": {
+   "s": 14820,
+   "h": "76bf93bd48f33a1136fdf01422860d037d893075261c1a40e3f1e12569e60a37"
+  },
+  "fonts/cinzel-latin-ext-700-normal.woff2": {
+   "s": 7592,
+   "h": "9dc7bd5d6d62167581e86ca9a4dbc33e8fcaba28f31424dbd33f5538a41778cb"
+  },
+  "fonts/cinzel-latin-ext-900-normal.woff2": {
+   "s": 7440,
+   "h": "cc5557b0a058ab9dfc98417e00eb4e516767f62c7455e877923dff639d1d8bf8"
+  },
+  "fonts/exo-2-latin-500-normal.woff2": {
+   "s": 17580,
+   "h": "535993f5d712ba723b81b5a033e1b74562bcf9126ea3cb593a6f0381d932b231"
+  },
+  "fonts/exo-2-latin-700-normal.woff2": {
+   "s": 17636,
+   "h": "f49a0951d5890688c43ad6a35b7c73c490ac087fec310b17306fb9c8e807f05a"
+  },
+  "fonts/exo-2-latin-800-normal.woff2": {
+   "s": 17664,
+   "h": "2323281dfda9bb869ad553280a39ff58ff0412641e459ca4935fb734c481b31f"
+  },
+  "fonts/exo-2-latin-ext-500-normal.woff2": {
+   "s": 12308,
+   "h": "476b3e5fe27a8a296cd9c7dc1122bfe775322c3f24f60a0178ada1d4e94cce65"
+  },
+  "fonts/exo-2-latin-ext-700-normal.woff2": {
+   "s": 12440,
+   "h": "15c678b962910b80267fa6c6541f0a604a2cc127867caaa9ae54877cdc33a170"
+  },
+  "fonts/exo-2-latin-ext-800-normal.woff2": {
+   "s": 12388,
+   "h": "714c2ace737f52c9f54f6561ff4d598471153e693c7ce19f3552febd274059df"
+  },
+  "img/cover.jpg": {
+   "s": 105649,
+   "h": "ab9b76b86719ceeb16f23ae5599705802ee00543c61c32f81d10b553f937404d"
+  },
+  "img/icon-192.png": {
+   "s": 37111,
+   "h": "027fda29a1fb6a33d141f5f90117f9abdf2f8851415157db530a477f28ea5db6"
+  },
+  "img/icon-512.png": {
+   "s": 121645,
+   "h": "08e3167fd246a09c469b569198e0aa6b882b58170759b38a0226b83cdac0bb18"
+  },
+  "img/icon-mask.png": {
+   "s": 58307,
+   "h": "557816aaab822713879d8d28fc44d861cab0a789d29562404089c41d09306695"
+  },
+  "img/items.webp": {
+   "s": 532956,
+   "h": "703365fd5cf5b480347fc2b2b37d52a31684df3a907f12f5ed5cd00aaa064a8b"
+  },
+  "img/load.webp": {
+   "s": 65658,
+   "h": "e6a2771ff59745bb9af4a2ee96137c46fe28fd1606a7a1dbcf9109c1ffb7c682"
+  },
+  "index.html": {
+   "s": 2003,
+   "h": "04dfa9921e8ec0417e4e54bd0b64053bb1280ff25101048fe86311194b5a4324"
+  },
+  "js/chunk-4J4JOPIN.js": {
+   "s": 5228,
+   "h": "c2dbce976a04dbe0c6ceccf7b2c9238a049f4640d6d0a14347b4de322169a122"
+  },
+  "js/chunk-7URTDOJU.js": {
+   "s": 27813,
+   "h": "8efef7e5a04a5ef50a44c8220153f5eae6c193576882b1174a9335183bb7d267"
+  },
+  "js/chunk-BO3IGRIS.js": {
+   "s": 743415,
+   "h": "a0b208f14aa2294530d60ed37a1efe1d1ea5ce4c04f586da3012c016bc93cd65"
+  },
+  "js/game-KFR4F6GA.js": {
+   "s": 105414,
+   "h": "2e208ed6825cf41d74610ca2f76b8d56e25e03be82978c187d19f703781fbc5b"
+  },
+  "js/input-HULKIL6J.js": {
+   "s": 6121,
+   "h": "97518e6f4282b68cd0314b06529d09c935a629c5ec2af819d7dec3b7dd988e87"
+  },
+  "manifest.webmanifest": {
+   "s": 420,
+   "h": "464caf659d31191d7eba397c820df77ff8d63fbc21d31d4900403eb31da2a99e"
+  },
+  "music/boss_beast.mp3": {
+   "s": 690147,
+   "h": "59ca44ac1d8183e7b4fc2490c59517748cd05e35e9adf2a0d1f60106986265d3"
+  },
+  "music/boss_moon.mp3": {
+   "s": 1070124,
+   "h": "1cd219cbe8d1494336daa429c6153cd49f68e3ae8b06fd68afcaa84012c6a4f7"
+  },
+  "music/boss_storm.mp3": {
+   "s": 727450,
+   "h": "0f4c5ad4884b642eb7c90d848b472e2e777cbdc3dfeb6e2bb06e3c780cc95c69"
+  },
+  "music/cave.mp3": {
+   "s": 896775,
+   "h": "390444ff37fd2e59fe263dd1bf24c9fa248dac0cb266646a8ad9a9948aa532d1"
+  },
+  "music/day.mp3": {
+   "s": 840821,
+   "h": "b0ed4dbb83140f73bde151100afe0e269eb6cdb3ebe8ea62e9ebd80005a8c0a7"
+  },
+  "music/menu.mp3": {
+   "s": 960775,
+   "h": "df0c37d69450d7c4df99e0d45d433524fb2688bb527cd1717c48eaa979380a57"
+  },
+  "music/night.mp3": {
+   "s": 815587,
+   "h": "a29da97c8ede7424046ee3b722b28a52fa8614d1e5cc59729ab934e000b375e2"
+  },
+  "music/village.mp3": {
+   "s": 960775,
+   "h": "4b46cb5beded5f1384b864b0d95593de1b289ba002732cac28be6ab3276b2e0a"
+  },
+  "release.json": {
+   "s": 604,
+   "h": "6c08d9beafaa6bbf06e86ffd4d1f9c004e673c615c5588828966c91fb99babab"
+  },
+  "sw.js": {
+   "s": 1855,
+   "h": "0a6cbfa64b7f84e19c08b86a7b96faa10d994f2baf5860144e20a7c2dc74d56d"
+  },
+  "tex/albedo.webp": {
+   "s": 1597142,
+   "h": "2542877a5e5db2c5a502d32dc47ed65056b3054f5fe15d0502d783cd90c057f3"
+  },
+  "tex/emissive.webp": {
+   "s": 85202,
+   "h": "161c522dcee7cfc17afed975151bba467cc2b8d2b9a11b9d1640cb2d3d5944e1"
+  },
+  "tex/normal.webp": {
+   "s": 2227532,
+   "h": "9d709cd872e32509147cbf2553f224d45ee4d98e373c0a063efd4af0ae1213f8"
+  },
+  "worker.js": {
+   "s": 48388,
+   "h": "45a3a9a8a1ac83dbe3f7fdb4b445dc4aa1620c4472b516c8729bf849641e809a"
+  }
+ }
+}

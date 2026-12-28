@@ -1,0 +1,31 @@
+{
+  "name": "drabornverse",
+  "version": "0.1.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preview": "vite preview",
+    "apk": "bash android/build.sh",
+    "icon": "node scripts/icon.mjs",
+    "test:play": "node scripts/check-play.mjs",
+    "test:update": "node scripts/update-test.mjs",
+    "local": "node server/local.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/manrope": "^6.0.0",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "miniflare": "^4.20260730.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "ws": "^8.23.4"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.env*
+*.p12
+*.jks
+*.keystore
+*.key
+*.idsig
+*.log
+android/out/
+dist/
+.wrangler/
+.dev.vars*
+*.local
+*.sqlite*
+.DS_Store

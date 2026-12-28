@@ -1,0 +1,108 @@
+name: Android APK
+
+on:
+  push:
+    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Oyunu paketle
+        run: |
+          npm ci
+          npm test
+          npm run build
+          bash android/build.sh --unsigned
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test -f "android/build/DraBornLand-$GITHUB_REF_NAME-unsigned.apk"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: android/build/*-unsigned.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.repository == 'DrabornEagle/DraBornLand' && (github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: İmza anahtarını hazırla
+        id: signing
+        env:
+          DRA_KEYSTORE_B64: ${{ secrets.DRA_KEYSTORE_B64 }}
+          DRA_KEYSTORE_PASSWORD: ${{ secrets.DRA_KEYSTORE_PASSWORD }}
+        run: |
+          if [[ -z "$DRA_KEYSTORE_B64" || -z "$DRA_KEYSTORE_PASSWORD" ]]; then
+            echo "::warning::İmza anahtarı eksik. Sürüm yayımlanmadı. android/README.md dosyasına bakın."
+            exit 0
+          fi
+          umask 077
+          mkdir "$RUNNER_TEMP/sign"
+          printf '%s' "$DRA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/sign/drabornland.p12"
+          printf '%s' "$DRA_KEYSTORE_PASSWORD" > "$RUNNER_TEMP/sign/password.txt"
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.signing.outputs.ready == 'yes'
+        with:
+          persist-credentials: false
+          sparse-checkout: android
+      - uses: actions/download-artifact@v4
+        if: steps.signing.outputs.ready == 'yes'
+        with:
+          name: unsigned
+          path: android/build
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+        if: steps.signing.outputs.ready == 'yes'
+      - name: İmzala ve doğrula
+        if: steps.signing.outputs.ready == 'yes'
+        run: |
+          sdkmanager 'build-tools;35.0.0'
+          DRA_SIGN_DIR="$RUNNER_TEMP/sign" bash android/sign.sh android/build/*-unsigned.apk
+          rm android/build/*-unsigned.apk
+      - name: Özel anahtarı sil
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/sign"
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.ready == 'yes'
+        with:
+          name: DraBornLand-Android
+          path: android/build
+          retention-days: 14
+          if-no-files-found: error
+      - name: Etiketli sürümü GitHub Releases üzerinde yayımla
+        if: steps.signing.outputs.ready == 'yes' && github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" android/build/*.apk android/build/*.sha256 \
+            --verify-tag --title "DraBorn Land $GITHUB_REF_NAME" --generate-notes

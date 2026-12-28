@@ -1,0 +1,9 @@
+// DraBornLands service worker: etkin bildirimdeki dosyaları önbellekten, kalanları ağdan sunar.
+const TY={html:'text/html;charset=utf-8',js:'text/javascript;charset=utf-8',css:'text/css;charset=utf-8',json:'application/json;charset=utf-8',webp:'image/webp',png:'image/png',svg:'image/svg+xml',mp3:'audio/mpeg',woff2:'font/woff2',webmanifest:'application/manifest+json'};
+let act=null,at=0;
+const active=async()=>{if(act&&Date.now()-at<3000)return act;const r=await(await caches.open('dbl-meta')).match('/__active');act=r?await r.json():null;at=Date.now();return act};
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url),S=self.registration.scope;if(e.request.method!=='GET'||!u.href.startsWith(S)||u.searchParams.has('net'))return;let p=decodeURIComponent(u.href.slice(S.length).split(/[?#]/)[0])||'index.html';if(p==='sw.js')return;
+  e.respondWith((async()=>{const m=await active().catch(()=>null);if(!m)return fetch(e.request);if(p==='version.json')return new Response(JSON.stringify(m),{headers:{'content-type':TY.json}});const f=m.files[p];if(!f)return fetch(e.request);const r=await(await caches.open('dbl-files')).match('/__f/'+f.h);if(!r)return fetch(e.request);const b=await r.arrayBuffer(),t=TY[p.split('.').pop()]||'application/octet-stream',g=/bytes=(\d*)-(\d*)/.exec(e.request.headers.get('range')||'');
+    if(g){const a=g[1]?+g[1]:0,z=g[2]?Math.min(+g[2],b.byteLength-1):b.byteLength-1;return new Response(b.slice(a,z+1),{status:206,headers:{'content-type':t,'content-range':`bytes ${a}-${z}/${b.byteLength}`,'content-length':String(z-a+1),'accept-ranges':'bytes'}})}
+    return new Response(b,{headers:{'content-type':t,'content-length':String(b.byteLength),'accept-ranges':'bytes'}})})())});

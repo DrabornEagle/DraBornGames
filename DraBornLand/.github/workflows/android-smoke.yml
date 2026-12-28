@@ -1,0 +1,59 @@
+name: Android oyun testi
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android-smoke.yml', 'android/smoke.sh']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: GitHub Releases sürümü
+        default: v0.1
+        required: true
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Android emülatörünü hazırla
+        run: |
+          sudo chmod 666 /dev/kvm
+          python3 -m pip install --quiet Pillow
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          sdkmanager "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd -n land -k "system-images;android-35;google_apis;x86_64" -d pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          adb start-server
+          nohup "$ANDROID_HOME/emulator/emulator" -avd land -memory 2048 -cores 2 -accel on -no-window -no-audio -no-boot-anim -gpu swiftshader -no-snapshot -no-metrics -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 </dev/null &
+          pid=$!
+          sleep 6
+          tail -35 "$RUNNER_TEMP/emulator.log"
+          kill -0 "$pid"
+      - name: İmzalı APK dosyasını indir ve doğrula
+        env:
+          VERSION: ${{ inputs.version || 'v0.1' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          gh release download "$VERSION" --pattern "*.apk" --pattern "*.apk.sha256"
+          sha256sum -c *.apk.sha256
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs *.apk | grep -F 'certificate SHA-256 digest: ec0cbf3c0a8e0f99ff9500d434bb20d56d633afd168e95612c529f4542686ce3'
+      - name: Başlatıcıyı ve tek oyunculu dünyayı aç
+        run: bash android/smoke.sh ./*.apk
+      - name: Tanılama
+        if: always()
+        run: |
+          tail -30 "$RUNNER_TEMP/emulator.log" || true
+          timeout 12 adb logcat -d -s AndroidRuntime:E chromium:E WebViewFactory:I | tail -30 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-15
+          path: screenshots
+          retention-days: 5
+          if-no-files-found: warn

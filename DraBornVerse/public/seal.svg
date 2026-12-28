@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200">
+<g stroke="#efb962" fill="none" stroke-width=".75">
+<circle r="89"/><circle r="84" stroke-width="3" stroke-dasharray=".9 4.1"/><circle r="79"/>
+<path d="M0-95 18-49 67-67 49-18 95 0 49 18 67 67 18 49 0 95-18 49-67 67-49 18-95 0-49-18-67-67-18-49Z"/>
+<path d="M-54-54H54V54H-54ZM0-76 76 0 0 76-76 0Z"/>
+<circle r="54"/><circle r="47" stroke-dasharray="2 7"/>
+</g></svg>

@@ -1,0 +1,9 @@
+{
+  "main_module": "worker.js",
+  "compatibility_date": "2026-01-15",
+  "bindings": [
+    { "type": "durable_object_namespace", "class_name": "Identity", "name": "PEOPLE" },
+    { "type": "durable_object_namespace", "class_name": "Realm", "name": "WORLDS" }
+  ],
+  "migrations": { "new_tag": "v1", "steps": [{ "new_sqlite_classes": ["Identity", "Realm"] }] }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071727">
+<meta name="description" content="DraBorn Land · Ay Kırığı'nda arkadaşlarınla keşfet, inşa et ve Ay Canavarı'na karşı savaş.">
+<title>DraBorn Land · Ay Kırığı</title>
+<link rel="icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./valley.webp" as="image">
+</head>
+<body>
+<main id="launcher">
+  <div id="sky"></div><div id="motes" aria-hidden="true"></div>
+  <div class="home">
+    <h1 aria-label="DraBorn Land"><svg role="img" aria-label="DraBorn Land" viewBox="0 0 400 200" id="logo">
+      <defs>
+        <linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fffef6"/><stop offset="1" stop-color="#ffe5ae"/></linearGradient>
+        <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffaae"/><stop offset=".27" stop-color="#ffdf56"/><stop offset=".63" stop-color="#ffad20"/><stop offset="1" stop-color="#ff7915"/></linearGradient>
+      </defs>
+    </svg></h1>
+    <div class="chapter"><i></i>AY KIRIĞI<i></i></div>
+    <button class="play gold" data-do="online"><i data-icon="UsersRound"></i>Çevrimiçi oyna<i data-icon="ChevronRight"></i></button>
+    <button class="play" data-do="solo"><i data-icon="UserRound"></i>Tek oyunculu<i data-icon="ChevronRight"></i></button>
+    <button class="help" data-do="guide"><i data-icon="BookOpen"></i>Nasıl oynanır?</button>
+  </div>
+  <div class="tools"><button data-do="sound" class="square" aria-label="Ses"><i data-icon="Volume2"></i></button><button data-do="settings" class="square" aria-label="Ayarlar"><i data-icon="Settings"></i></button></div>
+  <footer><button data-do="version" title="Güncellemeler">v0.1</button><span>DraBornEagle</span></footer>
+  <button hidden id="update" class="gold" data-do="version"></button>
+</main>
+<div id="playfield" hidden><canvas id="world" tabindex="0"></canvas><div id="hud"></div></div>
+<div id="shade" hidden><section role="dialog" aria-modal="true" id="panel" aria-labelledby="heading"></section></div>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

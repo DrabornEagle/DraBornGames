@@ -1,0 +1,14 @@
+{
+  "name": "drabornland-server",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node local.js",
+    "deploy": "node deploy.js"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "miniflare": "^5.20261217.1"
+  }
+}

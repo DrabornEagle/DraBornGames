@@ -1,0 +1,48 @@
+name: Android APK
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Ensure Android SDK 35
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ANDROID_HOME/build-tools/35.0.0/d8" ] || [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]; then
+            sdkmanager=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | sort -V | tail -1)
+            "$sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+          fi
+      - run: npm ci && npm test && npm run build
+      - name: Build Android client
+        env:
+          STORE: ${{ secrets.VERSE_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.VERSE_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$STORE" ] && [ -n "$PASSWORD" ]; then
+            umask 077
+            export VERSE_KEYSTORE="$RUNNER_TEMP/verse.p12" VERSE_PASSWORD_FILE="$RUNNER_TEMP/pass"
+            printf '%s' "$STORE" | base64 -d > "$VERSE_KEYSTORE"
+            printf '%s' "$PASSWORD" > "$VERSE_PASSWORD_FILE"
+            trap 'rm -f "$VERSE_KEYSTORE" "$VERSE_PASSWORD_FILE"' EXIT
+          fi
+          bash android/build.sh
+          if [ ! -f out/DraBornVerse-v0.1.1.apk ]; then
+            cp out/android/unsigned.apk out/DraBornVerse-unsigned.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DraBornVerse-Android
+          path: |
+            out/*.apk
+            out/*.sha256
