@@ -134,7 +134,7 @@ Bu yanıtlar gizlilik politikasıyla aynıdır. Oyuna reklam, analiz ya da satı
 | Phone screenshots | `ekran-1-…` ile `ekran-8-…` (1920×1080) |
 | 7 ve 10 inç tablet, Chromebook | Aynı ekran görüntülerinden en az dördü |
 
-**Store settings**: kategori **Game > Adventure** (ya da Arcade), e-posta `support@draborneagle.com`, web `https://www.draborneagle.com/DraBornRun/`.
+**Store settings**: kategori **Game > Adventure** (ya da Arcade), e-posta `support@draborneagle.com`, web `https://www.draborneagle.com/DraBornGames/DraBornRun/`.
 
 **Countries / regions**: kapalı test ve üretim için ayrı ayrı seçilir. Türkiye ile başlayabilirsin.
 

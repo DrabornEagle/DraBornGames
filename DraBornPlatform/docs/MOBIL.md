@@ -1,6 +1,6 @@
 # DraBorn Platform geliştirme rehberi
 
-[Oyunu aç](https://www.draborneagle.com/DraBornPlatform/) · [Derlemeleri izle](https://github.com/DrabornEagle/DraBornPlatform/actions/workflows/platform.yml) · [Web klasörü](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornPlatform)
+[Oyunu aç](https://www.draborneagle.com/DraBornGames/DraBornPlatform/) · [Derlemeleri izle](https://github.com/DrabornEagle/DraBornPlatform/actions/workflows/platform.yml) · [Web klasörü](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornPlatform)
 
 ## Telefondan bir parkur düzenle
 

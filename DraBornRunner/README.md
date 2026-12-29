@@ -1,7 +1,7 @@
 <div align="center">
-  <a href="https://www.draborneagle.com/DraBornRunner/"><img src="docs/launcher.jpg" width="100%" alt="DraBorn Runner — Gökyüzü adalarında gün batımı ve Kıvılcım"></a>
+  <a href="https://www.draborneagle.com/DraBornGames/DraBornRunner/"><img src="docs/launcher.jpg" width="100%" alt="DraBorn Runner — Gökyüzü adalarında gün batımı ve Kıvılcım"></a>
   <p>
-    <a href="https://www.draborneagle.com/DraBornRunner/"><img src="docs/play.svg" width="44%" alt="Web’de oyna"></a>
+    <a href="https://www.draborneagle.com/DraBornGames/DraBornRunner/"><img src="docs/play.svg" width="44%" alt="Web’de oyna"></a>
     <a href="https://github.com/DrabornEagle/DraBornRunner/releases/latest/download/DraBornRunner.apk"><img src="docs/android.svg" width="44%" alt="Android APK indir"></a>
   </p>
   <strong>v0.1　 ◆　 1–5 oyuncu　 ◆　 9 bölüm　 ◆　 3 dev takipçi</strong>

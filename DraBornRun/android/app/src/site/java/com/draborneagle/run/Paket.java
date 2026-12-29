@@ -11,7 +11,7 @@ import org.json.*;
 
 /** Siteden kurulan sürüm: yeni APK'yı depodaki apk/ klasöründen indirir ve kurulum onayını açar. Play sürümünde bu sınıfın boş hâli vardır. */
 final class Paket {
-  static String REL = "https://raw.githubusercontent.com/DrabornEagle/DraBornRun/HEAD/apk/apk.json";
+  static String REL = "https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornRun/apk/apk.json";
   private final Context a; private final Updater.Say s; private File apk;
   Paket(Context a, Updater.Say s) { this.a = a; this.s = s; }
 

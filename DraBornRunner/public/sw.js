@@ -1,8 +1,8 @@
 // Scope is restricted to the game. Commit a pointer only after the whole
 // content-addressed bundle verifies, even when an earlier download failed.
 const origin = new URL('./', self.location.href).href
-const channel = 'https://raw.githubusercontent.com/DrabornEagle/DraBornRunner/client/'
-const prefix = 'drabornrunner-v1-',
+const channel = origin
+const prefix = 'drabornrunner-games-v1-',
   activeKey = origin + '__current__'
 const meta = () => caches.open(prefix + 'meta')
 const types = {

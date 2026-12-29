@@ -4,6 +4,9 @@
 
 | Oyun | Geliştirme klasörü | Web |
 | --- | --- | --- |
+| DraBornRun | [DraBornRun](./DraBornRun/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornRun/) |
+| DraBornRunner | [DraBornRunner](./DraBornRunner/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornRunner/) |
+| DraBornPlatform | [DraBornPlatform](./DraBornPlatform/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornPlatform/) |
 | DraBornWorld · Ay Kırığı | [DraBornWorld](./DraBornWorld/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornWorld/) |
 | DraBornVerse · Şafak Çağı | [DraBornVerse](./DraBornVerse/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornVerse/) |
 | DraBornLand · Ay Kırığı | [DraBornLand](./DraBornLand/) | [Oyna](https://www.draborneagle.com/DraBornGames/DraBornLand/) |
@@ -25,3 +28,5 @@ Her oyunun kurulum ve test komutlarını kendi klasöründe çalıştır. Land v
 - [Craft · b5b7a9e](https://github.com/DrabornEagle/DraBornCraft/tree/b5b7a9e36db58ddd1ef9d8aca23338832ef05222)
 
 Önceki yayınlar, sürüm geçmişleri ve eski Android istemcilerinin güncelleme kanalları özgün depolarda korunur. Alt klasörlerdeki eski bağımsız GitHub Actions tanımları arşivdir. Etkin iş akışları deponun kökündeki `.github/workflows` klasöründedir.
+
+[Run, Runner ve Platform aktarımı](https://github.com/DrabornEagle/DraBornGames/commit/a318bd61a80b2eca3330800df05ddae800b709af) üç kaynak ağacındaki 468 dosyayı içerir. Önceki APK sürümleri ve kurulu istemcilerin güncelleme kanalları için özgün depolar korunur.

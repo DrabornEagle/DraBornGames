@@ -5,7 +5,7 @@
 1. Değişikliği varsayılan dala gönder.
 2. `Yapı ve test` akışı tipleri ve testleri koşar. `dist/` eskiyse oyunu kurup geri yazar.
 3. Telefondaki Launcher bir sonraki açılışta `dist/version.json` dosyasındaki yapı numarasını görür, yalnız değişen dosyaları indirir, özetlerini doğrular ve oyunu yeniler. APK değişmez.
-4. Web sitesi (`www.draborneagle.com/DraBornRun`) saatte bir aynı `dist/` klasörünü kopyalar.
+4. Web sitesi (`www.draborneagle.com/DraBornGames/DraBornRun`) saatte bir aynı `dist/` klasörünü kopyalar.
 
 Yama notları `yama-notlari.json` dosyasının ilk kaydından okunur ve Launcher'da görünür.
 

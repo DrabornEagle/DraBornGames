@@ -1,13 +1,13 @@
 {
   "version": "0.2",
   "code": 2,
-  "build": "cd1ffafea9f4f4b6",
+  "build": "27c8191b338dd4d2",
   "files": {
     "game.webmanifest": "8ed09986e5af4d57931b61234460e16c3e47c8d953f6d3395379cb35dba6273c",
     "index.html": "59c5413c71d5286cc176412bcf5619f79bac48891ae10ade9e73783a904749c6",
     "lucide-license.txt": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e",
     "rubik-license.txt": "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
-    "sw.js": "4c8662a780b043fd1068f33b348b027bff573f97d59765be2965ad1f4e65488e",
+    "sw.js": "bcc0f3120133b91e5b0310f7b32925b4a33a4ecfb706aea9d946f65831f72b01",
     "three-license.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
     "art/icon.png": "adeb8bb84a089fbd9a7d5ab244069193a9294c794e5148609815cb2da9d708a5",
     "art/islands.webp": "6db4056e4e3e4790a62ff58f156013fd36d5114c76b69ffe58acf4ef8cb73184",

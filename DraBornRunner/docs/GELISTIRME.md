@@ -7,7 +7,7 @@
 3. `main` dalına kaydet. [Oyun güncellemesi](https://github.com/DrabornEagle/DraBornRunner/actions/workflows/client.yml) testleri çalıştırır. Başarılı bir derleme, oyun paketini `client` dalına ekler. Bir parkurun mesafesini değiştirdiğinde [rota testindeki](../tests/physics.test.mjs) hareketleri de gözden geçir.
 4. İnternet bağlantısıyla başlatıcıyı aç. Web tarafında **Ayarlar → Güncellemeleri denetle** ile kontrolü tekrarlayabilirsin. GitHub önbelleği birkaç dakika sürebilir.
 
-Web sitesi ilk açılış dosyalarını [DrabornEagle_Web/DraBornRunner](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornRunner) klasöründen sunar. Service Worker yalnızca oyun yolunu yönetir. İstemci GitHub'dan manifesti alır, değişen dosyaları indirir, boyut ve SHA-256 doğrulamasından sonra yeni paketi seçer. Yarım indirmelerde önceki paket korunur. Android içeriği sonraki açılışta uygular.
+Web sitesi ilk açılış dosyalarını [DrabornEagle_Web/DraBornRunner](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornRunner) klasöründen sunar. Service Worker yalnızca oyun yolunu yönetir. İstemci GitHub'dan manifesti alır, değişen dosyaları indirir, boyut ve SHA-256 doğrulamasından sonra yeni paketi seçer. Yarım indirmelerde önceki paket korunur. Android içeriği sonraki açılışta uygular.
 
 Başlatıcının kendisi veya `public/sw.js` değişirse, `dist/` içeriğini web deposunun yalnızca `DraBornRunner/` yolunda yeniden yayımla. Android Java kodu değiştiğinde sürüm kodunu yükselt, aynı anahtarla yeniden imzala ve GitHub Releases üzerinden `DraBornRunner.apk` adıyla paylaş. Kurulumu kullanıcı onaylar. Sunucu değişiklikleri ayrı dağıtılır.
 

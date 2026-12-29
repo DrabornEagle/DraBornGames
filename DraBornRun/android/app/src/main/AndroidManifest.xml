@@ -7,7 +7,7 @@
   <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Oyun" android:appCategory="game" android:allowBackup="true" android:dataExtractionRules="@xml/yedek" android:fullBackupContent="@xml/yedek_eski" android:usesCleartextTraffic="false" android:hardwareAccelerated="true" android:enableOnBackInvokedCallback="true">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale" android:windowSoftInputMode="adjustResize">
       <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-      <intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" /><data android:host="www.draborneagle.com" /><data android:path="/DraBornRun" /><data android:pathPrefix="/DraBornRun/" /></intent-filter>
+      <intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" /><data android:host="www.draborneagle.com" /><data android:path="/DraBornGames/DraBornRun" /><data android:path="/DraBornGames/DraBornRun/" /><data android:path="/DraBornRun" /><data android:pathPrefix="/DraBornRun/" /></intent-filter>
     </activity>
   </application>
 </manifest>

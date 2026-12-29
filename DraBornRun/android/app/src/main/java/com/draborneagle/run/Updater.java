@@ -12,7 +12,7 @@ import org.json.*;
 /** GitHub deposundan oyun dosyası (JavaScript, görsel, ses) yaması çeker. Yeni uygulama paketi işi Paket sınıfındadır: site sürümünde APK kurar, Play sürümünde yoktur. */
 final class Updater {
   interface Out { void send(JSONObject o); }
-  /** Testler yerel sunucuya çevirebilsin diye sabit değil */ static String RAW = "https://raw.githubusercontent.com/DrabornEagle/DraBornRun/HEAD/dist/";
+  /** Testler yerel sunucuya çevirebilsin diye sabit değil */ static String RAW = "https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornRun/dist/";
   private final Context a; private final Content c; private final Out out; private final Paket paket; private volatile boolean busy;
   Updater(Context a, Content c, Out out) { this.a = a; this.c = c; this.out = out; paket = new Paket(a, this::say); }
 

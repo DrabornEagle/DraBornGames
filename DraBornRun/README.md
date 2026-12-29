@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://www.draborneagle.com/DraBornRun/"><img src="docs/film/banner.webp" width="100%" alt="DraBornRun: kahraman kapıdan geçtikçe dünya ve logo voksele, 8 bite, kile, neona ve tuğlaya dönüşüyor"></a>
+<a href="https://www.draborneagle.com/DraBornGames/DraBornRun/"><img src="docs/film/banner.webp" width="100%" alt="DraBornRun: kahraman kapıdan geçtikçe dünya ve logo voksele, 8 bite, kile, neona ve tuğlaya dönüşüyor"></a>
 
 ### Her kapıda dünya boyut ve çizim değiştirir. Sen koşmaya devam et.
 
-<a href="https://www.draborneagle.com/DraBornRun/"><img src="docs/img/oyna.svg" width="300" alt="Tarayıcıda oyna"></a>
+<a href="https://www.draborneagle.com/DraBornGames/DraBornRun/"><img src="docs/img/oyna.svg" width="300" alt="Tarayıcıda oyna"></a>
 <a href="https://github.com/DrabornEagle/DraBornRun/raw/HEAD/apk/DraBornRun-v0.1.apk"><img src="docs/img/indir.svg" width="300" alt="Android için indir"></a>
 
 <img src="docs/img/yol.svg" width="100%" alt="">

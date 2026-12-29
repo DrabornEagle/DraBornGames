@@ -1,7 +1,7 @@
-// Atomic content updates. The only publisher is the game repository's main branch.
+// Atomic content updates. Use the manifest in the current game directory.
 const HERE = self.registration.scope
-const REMOTE = 'https://raw.githubusercontent.com/DrabornEagle/DraBornPlatform/main/dist/'
-const PREFIX = 'dbp-v1-'
+const REMOTE = HERE
+const PREFIX = 'dbp-games-v1-'
 const TYPES = {
   html: 'text/html; charset=utf-8',
   js: 'text/javascript',
@@ -15,7 +15,7 @@ const TYPES = {
   json: 'application/json'
 }
 const pointer = HERE + '__dbp_current'
-const key = async () => (await (await caches.open('dbp-index')).match(pointer))?.text()
+const key = async () => (await (await caches.open('dbp-games-index')).match(pointer))?.text()
 async function get(url) {
   const ctl = new AbortController(),
     timer = setTimeout(() => ctl.abort(), 15000)
@@ -58,7 +58,7 @@ async function install(from) {
     await next.put(uri, new Response(content, { headers: { 'Content-Type': type, 'X-Game-Hash': hash } }))
   }
   await next.put(HERE + 'version.json', new Response(bytes, { headers: { 'Content-Type': TYPES.json } }))
-  await (await caches.open('dbp-index')).put(pointer, new Response(name))
+  await (await caches.open('dbp-games-index')).put(pointer, new Response(name))
   for (const c of await caches.keys())
     if (c.startsWith(PREFIX) && c !== name && c !== old) await caches.delete(c)
   return true

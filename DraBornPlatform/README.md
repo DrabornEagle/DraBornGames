@@ -1,7 +1,7 @@
 <div align="center">
-  <a href="https://www.draborneagle.com/DraBornPlatform/"><img width="100%" src="docs/media/menu.webp" alt="DraBorn Platform — Kıvılcım ile gökyüzü adalarına atla"></a>
+  <a href="https://www.draborneagle.com/DraBornGames/DraBornPlatform/"><img width="100%" src="docs/media/menu.webp" alt="DraBorn Platform — Kıvılcım ile gökyüzü adalarına atla"></a>
   <br><br>
-  <a href="https://www.draborneagle.com/DraBornPlatform/"><img width="43%" src="docs/media/play.svg" alt="Web'de oyna"></a>
+  <a href="https://www.draborneagle.com/DraBornGames/DraBornPlatform/"><img width="43%" src="docs/media/play.svg" alt="Web'de oyna"></a>
   &nbsp;
   <a href="https://github.com/DrabornEagle/DraBornPlatform/releases/latest/download/DraBornPlatform.apk"><img width="43%" src="docs/media/apk.svg" alt="Android APK indir"></a>
   <br><br>
