@@ -33,7 +33,7 @@ Her oyunun kurulum ve test komutlarını kendi klasöründe çalıştır. Land v
 
 [Android iş akışında](https://github.com/DrabornEagle/DraBornGames/actions/workflows/games-android.yml) ana dalı ve oyunu seç. Önce yayın kapalıyken test et. Yayın için versionCode değerini artır ve publish seçeneğini aç. Akış eski APK ile sertifikayı ve uygulama kimliğini karşılaştırır. [SHA-256 listesi](./downloads/SHA256SUMS) paketlerle birlikte güncellenir.
 
-Her oyun için özgün anahtarı Base64 olarak ve parolayı ayrı ayrı [Actions secrets](https://github.com/DrabornEagle/DraBornGames/settings/secrets/actions) bölümüne ekle. Anahtarları ve parolaları repoya veya sohbete yükleme. Mevcut APK'lar önceki adresleri kullanabilir. Aynı imzalı geçiş paketi kurulana kadar eski depoları koru.
+Her oyun için özgün anahtarı Base64 olarak ve parolayı ayrı ayrı [Actions secrets](https://github.com/DrabornEagle/DraBornGames/settings/secrets/actions) bölümüne ekle. Anahtarları ve parolaları repoya veya sohbete yükleme. Eski adreslere bağlı APK’lar otomatik güncelleme alamayabilir. Yeni güncelleme kanalına geçiş için aynı anahtarla imzalanmış yeni bir sürüm gerekir.
 
 ## Aktarım kaydı
 
@@ -41,12 +41,14 @@ Her oyun için özgün anahtarı Base64 olarak ve parolayı ayrı ayrı [Actions
 
 [İlk aktarım](https://github.com/DrabornEagle/DraBornGames/commit/a6ee8195647f8d2d2f714ca83e596661e0e72c13) dört geliştirme deposunun varsayılan dalındaki tüm dosyaları ve Lands web paketini içerir. Güncel web adresleri ve güncelleme yolları sonraki değişiklikte uyarlandı.
 
-- [World · c8cadf9](https://github.com/DrabornEagle/DraBornWorld/tree/c8cadf99e7770951fe9cce470be94895e91a43f7)
-- [Verse · 7b8e8d9](https://github.com/DrabornEagle/DraBornVerse/tree/7b8e8d999c6919124e20c27e0a0e9a27df6ad24a)
-- [Land · 76f2093](https://github.com/DrabornEagle/DraBornLand/tree/76f2093b0073dc64c7ba7754e23164fd7c5a641f)
+- [World · c8cadf9](https://github.com/DrabornEagle/DraBornGames/tree/a6ee8195647f8d2d2f714ca83e596661e0e72c13/DraBornWorld)
+- [Verse · 7b8e8d9](https://github.com/DrabornEagle/DraBornGames/tree/a6ee8195647f8d2d2f714ca83e596661e0e72c13/DraBornVerse)
+- [Land · 76f2093](https://github.com/DrabornEagle/DraBornGames/tree/a6ee8195647f8d2d2f714ca83e596661e0e72c13/DraBornLand)
 - [Lands · web arşivi](https://github.com/DrabornEagle/DrabornEagle_Web/tree/d73f2dc0f678c650d3c37c2332d446e6ff569230/DraBornLands)
-- [Craft · b5b7a9e](https://github.com/DrabornEagle/DraBornCraft/tree/b5b7a9e36db58ddd1ef9d8aca23338832ef05222)
+- [Craft · b5b7a9e](https://github.com/DrabornEagle/DraBornGames/tree/a6ee8195647f8d2d2f714ca83e596661e0e72c13/DraBornCraft)
 
-Önceki yayınlar, sürüm geçmişleri ve eski Android istemcilerinin güncelleme kanalları özgün depolarda korunur. Alt klasörlerdeki eski bağımsız GitHub Actions tanımları arşivdir. Etkin iş akışları deponun kökündeki `.github/workflows` klasöründedir.
+Alt klasörlerdeki eski bağımsız GitHub Actions tanımları arşivdir. Etkin iş akışları deponun kökündeki `.github/workflows` klasöründedir.
 
-[Run, Runner ve Platform aktarımı](https://github.com/DrabornEagle/DraBornGames/commit/a318bd61a80b2eca3330800df05ddae800b709af) üç kaynak ağacındaki 468 dosyayı içerir. Önceki APK sürümleri ve kurulu istemcilerin güncelleme kanalları için özgün depolar korunur.
+[Run, Runner ve Platform aktarımı](https://github.com/DrabornEagle/DraBornGames/commit/a318bd61a80b2eca3330800df05ddae800b709af) üç kaynak ağacındaki 468 dosyayı içerir.
+
+29 Aralık 2026’da DraBornWorld, DraBornVerse, DraBornLand, DraBornCraft, DraBornRun, DraBornRunner ve DraBornPlatform bağımsız depoları silindi. Geliştirme bu depodaki oyun klasörlerinde sürüyor. [APK arşivi](./downloads/) · [Web klasörleri](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames)
