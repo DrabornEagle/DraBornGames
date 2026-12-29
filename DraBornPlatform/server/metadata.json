@@ -1,0 +1,11 @@
+{
+  "main_module": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "bindings": [{ "type": "durable_object_namespace", "name": "REALM", "class_name": "SkyRealm" }],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.05,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  },
+  "migrations": { "new_tag": "v1", "new_sqlite_classes": ["SkyRealm"] }
+}

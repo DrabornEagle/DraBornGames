@@ -1,0 +1,10 @@
+{
+  "main_module": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "bindings": [{ "type": "durable_object_namespace", "name": "HALL", "class_name": "RunnerHall" }],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.03,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

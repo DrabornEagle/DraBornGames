@@ -1,0 +1,22 @@
+import * as THREE from 'three';
+import { Engine, Dim } from '../render/engine.ts';
+import { STYLES, StyleId } from '../render/styles.ts';
+import { BIOMES } from '../render/biomes.ts';
+import { BlockBuilder, Block } from '../render/blocks.ts';
+import { tileTexture } from '../render/tiles.ts';
+import { styledMaterial } from '../render/material.ts';
+import { HEROES } from '../forge/heroes.ts';
+import { skinGeometry, Rig, staticGeometry } from '../forge/build.ts';
+import { propDef, GEM, SPIKE, SAW, SPRING, TOTEM, PRISM, PROPS } from '../forge/props.ts';
+import { Rng } from '../core/math.ts';
+const q = new URLSearchParams(location.search); const sid = (q.get('s') ?? 'premium') as StyleId, bid = q.get('b') ?? 'meadow', dim = (q.get('d') ?? 'cine') as Dim;
+const E = new Engine(document.getElementById('c') as HTMLCanvasElement); E.auto = false; E.setQuality(+(q.get('q') ?? 1) as any); E.setLook(sid, bid, false); E.setDim(dim, {}, true);
+const st = STYLES[sid], b = BIOMES[bid]; const t0 = performance.now(); const bb = new BlockBuilder(st, b, 5);
+const L: Block[] = [{ x: 0, y: 0, z: 0, w: 14, h: 2, d: 6, k: 'ground', isle: true }, { x: 12, y: 1, z: 0, w: 6, h: 1.5, d: 5, k: 'ground', isle: true }, { x: 18, y: 2.5, z: 0, w: 3, h: 0.6, d: 3, k: 'wood' }, { x: 5, y: 1, z: 0, w: 2, h: 1, d: 2, k: 'stone' }, { x: -5, y: 3, z: 0, w: 3, h: 0.6, d: 3, k: 'metal' }, { x: 1, y: 3.6, z: -1, w: 3, h: 0.6, d: 2, k: 'ice' }, { x: 9, y: 4, z: 0, w: 2, h: 0.6, d: 2, k: 'glow' }, { x: -12, y: -1, z: 0, w: 7, h: 2, d: 7, k: 'ground', isle: true }, { x: 25, y: 2, z: 1, w: 8, h: 2, d: 7, k: 'ground', isle: true }];
+L.forEach(x => bb.add(x)); const g = bb.geometry()!; const m = new THREE.Mesh(g, styledMaterial(st, { block: true, tiles: st.block === 'tile' ? tileTexture(b, st.den, sid === 'bit8' ? 5 : 0) : undefined })); m.castShadow = m.receiveShadow = true; E.scene.add(m); const t1 = performance.now();
+const mat = styledMaterial(st); const r = new Rng(3); const put = (d: any, x: number, y: number, z: number, s = 1, cell = st.prop, ry = 0) => { const o = new THREE.Mesh(staticGeometry(d, st, cell), mat); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; E.scene.add(o); return o; };
+b.props.forEach((p, i) => { put(propDef(p, b), -6 + i * 2.9 + (i > 3 ? 2 : 0), i > 4 ? 1 : 0, -2.1, 0.8, st.prop, r.next() * 6); }); b.props.forEach((p, i) => put(propDef(p, b), 22.5 + i * 1.6, 2, -0.8, 0.8, st.prop, r.next() * 6)); b.far.forEach((p, i) => { for (let k = 0; k < 3; k++) put(propDef(p, b), -34 + (i + k * b.far.length) * 11, p === 'cloud' ? 10 + r.next() * 6 : PROPS[p].h < 8 ? -3 + r.next() * 5 : -9, -24 - r.next() * 20, 1.5, st.prop * 2.2, 0); });
+for (let i = 0; i < 5; i++) put(GEM, -1 + i * 1.1, 1.1, 1.4, 1, st.cell); put(SPIKE, 11, 1, 0.6, 1, st.cell); put(SPIKE, 11.7, 1, 0.6, 1, st.cell); put(SAW, 14.5, 1.6, 1, 1, st.cell * 1.3); put(SPRING, -3.5, 0, 1.2, 1, st.cell); put(TOTEM, 12.8, 1, -0.4, 1, st.cell); put(PRISM, 18, 4, 0, 1, st.cell); const t2 = performance.now();
+const heroes = (q.get('h') ?? '0,1').split(',').map(Number); heroes.forEach((h, i) => { const rig = new Rig(HEROES[h], skinGeometry(HEROES[h], st), mat); rig.root.position.set(1.5 + i * 2.2, 0, 1.2); rig.root.rotation.y = 0.9; rig.bones.armL.rotation.x = -0.6; rig.bones.armR.rotation.x = 0.6; rig.bones.legL.rotation.x = 0.5; rig.bones.legR.rotation.x = -0.5; E.scene.add(rig.root); });
+E.target.set(+(q.get('x') ?? 3), +(q.get('y') ?? 0), 0); E.focus.set(1.5, 0.9, 1.2); E.time = 3; E.resize(innerWidth, innerHeight); for (let i = 0; i < 3; i++) { E.update(0.016); E.render(0.016); }
+console.log(sid, 'blok', (t1 - t0).toFixed(0), 'dekor', (t2 - t1).toFixed(0), 'v', g.attributes.position.count, JSON.stringify(E.r.info.render)); (window as any).READY = true;

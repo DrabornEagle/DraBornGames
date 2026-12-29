@@ -1,0 +1,16 @@
+import * as THREE from 'three';
+import { HEROES } from '../forge/heroes.ts';import { BOSSES, DRILL_SEG } from '../forge/bosses.ts';
+import { skinGeometry, Rig } from '../forge/build.ts';
+import { STYLES, StyleId } from '../render/styles.ts';
+import { styledMaterial, G } from '../render/material.ts';
+const q = new URLSearchParams(location.search); const styles = (q.get('s') ?? 'highpoly,premium,lowpoly,brick').split(',') as StyleId[]; const yaw = +(q.get('yaw') ?? 0.45); const only = q.get('h')?.split(',').map(Number);
+const W = innerWidth, H = innerHeight; const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(1); document.body.append(r.domElement); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true;
+G.uAbyssY.value.set(-50, -60);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x3b4a72);
+const env = new THREE.Scene(); env.background = new THREE.Color(0x8fb4ff); const l1 = new THREE.Mesh(new THREE.SphereGeometry(5), new THREE.MeshBasicMaterial({ color: new THREE.Color(8, 7, 6) })); l1.position.set(8, 14, 10); env.add(l1); const g0 = new THREE.Mesh(new THREE.CircleGeometry(40), new THREE.MeshBasicMaterial({ color: 0x4a5a48 })); g0.rotation.x = -Math.PI / 2; g0.position.y = -3; env.add(g0);
+sc.environment = new THREE.PMREMGenerator(r).fromScene(env, 0.04).texture;
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(3, 6, 5); sun.castShadow = true; sc.add(sun, new THREE.HemisphereLight(0xbfd6ff, 0x54604a, 1.0));
+const isB = q.has('boss'); const kk = isB ? 1.15 : 1; const BL = [...Object.values(BOSSES), DRILL_SEG];const list = isB ? BL : only ? only.map(i => HEROES[i]) : HEROES; const t0 = performance.now(); const info: any[] = [];
+styles.forEach((s, j) => list.forEach((h, i) => { const st = isB ? { ...STYLES[s], cell: STYLES[s].cell * 0.95 } : STYLES[s]; const t = performance.now(); const g = skinGeometry(h, st); const rig = new Rig(h, g, styledMaterial(st)); info.push(`${h.id}/${s}: ${(performance.now() - t).toFixed(0)}ms v${g.attributes.position.count}`); rig.root.position.set((i - (list.length - 1) / 2) * 1.9, -j * 2.35, 0); rig.root.rotation.y = yaw; sc.add(rig.root); if (isB) { rig.root.position.multiplyScalar(1.7); rig.root.position.y += 1.7; if (rig.bones.jaw && h.id !== 'drill') rig.bones.jaw.rotation.x = +(q.get('jaw') ?? 0.3); } else { rig.bones.armL.rotation.z = 0.25; rig.bones.armR.rotation.z = -0.25; } }));
+const cw = (list.length * 1.9 + 0.2)*(isB?1.7:1), ch = styles.length * 2.35*(isB?1.8:1); const asp = W / H; const hh = Math.max(ch / 2, cw / asp / 2); const cam = new THREE.OrthographicCamera(-hh * asp, hh * asp, hh, -hh, 0.1, 100); cam.position.set(0, 1.02 - (styles.length - 1) * 2.35 / 2 *(isB?1.7:1) + 3, 20); cam.lookAt(0, 1.02 - (styles.length - 1) * 2.35 / 2*(isB?1.7:1), 0);
+r.render(sc, cam); r.render(sc, cam); console.log('TIMES ' + info.join(' | ') + ' total ' + (performance.now() - t0).toFixed(0)); (window as any).READY = true;

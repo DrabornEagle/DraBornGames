@@ -1,0 +1,37 @@
+name: Oyun güncellemesi
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - public/**
+      - scripts/**
+      - tests/**
+      - android/**
+      - server/**
+      - index.html
+      - package*.json
+      - .github/workflows/client.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: runner-client
+  cancel-in-progress: true
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: İstemci dalını yayımla
+        run: bash scripts/publish.sh

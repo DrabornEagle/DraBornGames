@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+.env*
+*.keystore
+*.jks
+*.p12
+*.apk
+*.dat
+*.pem
+*.log
+.dev.vars

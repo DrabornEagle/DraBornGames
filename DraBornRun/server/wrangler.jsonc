@@ -1,0 +1,8 @@
+{
+  "name": "draborn-run",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }, { "name": "ROOM", "class_name": "Room" }] },
+  "vars": { "REF": "HEAD" },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub", "Room"] }]
+}

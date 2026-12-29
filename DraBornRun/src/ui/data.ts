@@ -1,0 +1,14 @@
+import type { HeroId } from '../game/types.ts';
+export const HERO: Record<HeroId, { name: string; kind: string; abil: string; how: string; lore: string; col: string; col2: string; st: [number, number, number] }> = {
+  alaz: { name: 'Alaz', kind: 'Kartal koşucu', abil: 'Süzülüş', how: 'Havadayken zıplamayı basılı tut, peleriniyle süzül.', lore: 'Göğe en yakın köyden. Düşmekten korkmaz, çünkü hiç düşmedi.', col: '#ffb31a', col2: '#0fc4b4', st: [3, 5, 4] }, lumi: { name: 'Lumi', kind: 'Prizma tilkisi', abil: 'Çift zıplama', how: 'Havadayken bir kez daha zıpla.', lore: 'Kuyruğu ışığı kırar. Karanlıkta yolu o gösterir.', col: '#ff6fae', col2: '#7b4dff', st: [4, 5, 3] },
+  granit: { name: 'Granit', kind: 'Yosunlu golem', abil: 'Yere çakılma', how: 'Yetenek tuşuyla yere çakıl; yerdeyken kalkan aç.', lore: 'Bin yıl uyudu. Tepesindeki çiçek yüzünden uyandı.', col: '#7de06a', col2: '#7d8799', st: [3, 3, 5] }, volt: { name: 'Volt', kind: 'Yaylı robot', abil: 'Atılım', how: 'Yetenek tuşuyla ileri fırla, boşlukları tek nefeste geç.', lore: 'Fabrikadan kaçtı. Geri dönmek gibi bir planı yok.', col: '#ffd21f', col2: '#35f0ff', st: [5, 3, 3] },
+  nyx: { name: 'Nyx', kind: 'Gece ninjası', abil: 'Gölge adımı', how: 'Yetenek tuşuyla ışınlan; duvarlardan sekerek tırman.', lore: 'Ay ondan bir şey çaldı. Şimdi geri alma sırası onda.', col: '#ff4fa3', col2: '#6a4dff', st: [5, 4, 2] }, pofu: { name: 'Pofu', kind: 'Bulut yetisi', abil: 'Bulut basamak', how: 'Yetenek tuşuyla havada altına bir bulut koy.', lore: 'Dağdan indi çünkü yukarıda oynayacak kimse yoktu.', col: '#a8dcff', col2: '#ffd0e8', st: [3, 4, 5] },
+};
+/** Bölümün sayfa renkleri: eğik şeritler bu ikiliden boyanır, üstündeki yazı koyu */
+export const LV_COL: Record<string, [string, string]> = { blok: ['#0a63a8', '#12855a'], tugla: ['#ad4615', '#ad7a12'], neon: ['#ad2468', '#0b8494'], firtina: ['#0f6d92', '#a86a1a'], kil: ['#b2452c', '#a86a2c'], ay: ['#98301f', '#ad611a'], eskiz: ['#17708c', '#a07312'], kale: ['#237a3a', '#9c6d18'], kristal: ['#0a7a86', '#ad4674'], cekirdek: ['#ad5f0e', '#ad3856'], ada: ['#0b7a70', '#877312'], gunluk: ['#ad481a', '#126ea2'] };
+export const lvCol = (id: string) => LV_COL[id.startsWith('gunluk') ? 'gunluk' : id] ?? LV_COL.blok;
+export const BOSS_NAME: Record<string, string> = { moon: 'Ay Canavarı', storm: 'Kaos Fırtınası', drill: 'Çelik Çene', scrib: 'Karalama', eater: 'Prizma Yutan' };
+/** Yasal sayfalar ve destek: site deposundaki DraBornGames/DraBornRun/ klasörü (uygulama bağlantısı /DraBornRun/ dışında ki tarayıcıda açılsın) */
+const W = 'https://www.draborneagle.com/DraBornGames/DraBornRun/'; export const YASAL = { gizlilik: W + 'privacy/', kosul: W + 'terms/', sil: W + 'account-deletion/', destek: W + 'support/' };
+export const EMOTES = ['Selam!', 'Beni bekle!', 'Koş koş koş!', 'Süpersin!', 'Yardım et!', 'Arkana bak!', 'Hahaha!', 'Teşekkürler!'];
+import notes from '../../yama-notlari.json'; export const NEWS = notes;

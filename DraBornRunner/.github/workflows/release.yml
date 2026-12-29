@@ -1,0 +1,33 @@
+name: İmzalı v0.1 paketlerini yayımla
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/release.yml]
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dbee3612d38cb1ee600ed50f65bf81ae8daf4faf
+          persist-credentials: false
+      - name: İmzalı APK ve web arşivini doğrula
+        run: |
+          sha256sum -c SHA256SUMS
+          echo '17361cd554f1a12eebd450d99b1234568e7437924f99e07d988a4527636dbea1  DraBornRunner.apk' | sha256sum -c -
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs DraBornRunner.apk | grep -F 'a08cb3c4e618e1aab8488d8ca3829798a635a04164f0440d5b3c2e10f4f76f5c'
+      - name: GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.1 >/dev/null 2>&1; then
+            echo "v0.1 zaten yayımlandı"
+            exit 0
+          fi
+          gh release create v0.1 --target ee06ffc67d38fcc07e02df289eaa68a599a42a9c --title 'DraBorn Runner v0.1 · Gök Adaları' --notes-file notes.md DraBornRunner.apk DraBornRunner.apk.sha256 DraBornRunner-web-v0.1.zip SHA256SUMS

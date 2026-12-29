@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DraBornRun</string>
+  <color name="gok">#082433</color>
+  <style name="Oyun" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/gok</item><item name="android:colorAccent">#FFC02E</item><item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">shortEdges</item></style>
+</resources>

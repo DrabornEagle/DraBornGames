@@ -1,0 +1,61 @@
+name: DraBorn Platform
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'public/**', 'server/**', 'scripts/**', 'android/**', 'index.html', 'package*.json', 'vite.config.js', 'tests/**', '.github/workflows/platform.yml']
+  workflow_dispatch:
+    inputs:
+      apk:
+        description: 'Özel imza ile Android APK üret'
+        required: false
+        type: boolean
+        default: false
+concurrency:
+  group: platform-main
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Launcher paketini yayımla
+        run: |
+          set -euo pipefail
+          git add -A dist
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "build: launcher $(node -p "require('./dist/version.json').build")"
+          git push origin HEAD:main
+      - name: Android sürüm paketi
+        if: inputs.apk
+        env:
+          KEY_DATA: ${{ secrets.DBP_KEYSTORE_BASE64 }}
+          KEY_PASS: ${{ secrets.DBP_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${KEY_DATA:?Add DBP_KEYSTORE_BASE64}" "${KEY_PASS:?Add DBP_KEYSTORE_PASSWORD}"
+          umask 077
+          export KEYSTORE="$RUNNER_TEMP/game.p12" PASS_FILE="$RUNNER_TEMP/pass"
+          trap 'rm -f "$KEYSTORE" "$PASS_FILE"' EXIT
+          printf '%s' "$KEY_DATA" | base64 --decode > "$KEYSTORE"
+          printf '%s' "$KEY_PASS" > "$PASS_FILE"
+          unset KEY_DATA KEY_PASS
+          npm run apk
+      - uses: actions/upload-artifact@v4
+        if: inputs.apk
+        with:
+          name: DraBornPlatform
+          path: build/android/DraBornPlatform.apk
+          if-no-files-found: error

@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+// Web sürümü (../../dist) uygulamanın içine gömülür; ilk açılış internetsiz de çalışır.
+def web = file('../../dist'); def out = layout.buildDirectory.dir('generated/www')
+def copyWeb = tasks.register('copyWeb', Copy) { doFirst { if (!new File(web, 'version.json').exists()) throw new GradleException('dist yok: önce "npm run build" çalıştır') }; from(web) { into 'www' }; into out }
+// site: siteden kurulan APK'nın anahtarı. play: Google Play yükleme anahtarı. İkisi de depoya konmaz.
+def keys = [site: 'keystore.properties', play: 'play-keystore.properties'].collectEntries { k, f -> def p = new Properties(); def x = rootProject.file(f); if (x.exists()) x.withInputStream { p.load(it) }; [k, p] }
+android {
+  namespace 'com.draborneagle.run'; compileSdk 36
+  defaultConfig { applicationId 'com.draborneagle.run'; minSdk 26; targetSdk 36; versionCode 1; versionName '0.2' }
+  buildFeatures { buildConfig true }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  signingConfigs { keys.each { k, p -> if (p["storeFile"]) create("${k}Key") { storeFile file(p['storeFile']); storePassword p['storePassword']; keyAlias p['keyAlias']; keyPassword p['keyPassword'] } } }
+  // play paketinde APK indirme/kurma kodu ve izni bulunmaz: Google Play, kendini mağaza dışından güncelleyen uygulamaya izin vermez.
+  flavorDimensions 'kanal'
+  productFlavors { ['site', 'play'].each { k -> create(k) { dimension 'kanal'; def s = signingConfigs.findByName(k + 'Key'); if (s != null) signingConfig = s } } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
+  sourceSets.main.assets.srcDirs += out
+  androidResources { noCompress += ['m4a', 'webp', 'woff2'] }
+  lint { abortOnError true; warningsAsErrors false }
+  testOptions { unitTests { includeAndroidResources true; all { if (System.getProperty('robolectric.dependency.repo.url')) systemProperty 'robolectric.dependency.repo.url', System.getProperty('robolectric.dependency.repo.url') } } }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.16' }
+tasks.named('preBuild') { dependsOn copyWeb }

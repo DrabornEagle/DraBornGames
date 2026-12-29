@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 80" width="384" height="80" role="img" aria-label="Web'de oyna">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff38a"/><stop offset=".52" stop-color="#ffce29"/><stop offset="1" stop-color="#ff9118"/></linearGradient>
+  <clipPath id="clip"><rect width="374" height="64" x="5" y="4" rx="22"/></clipPath>
+ </defs>
+ <rect width="376" height="68" x="4" y="8" rx="22" fill="#c44b10"/>
+ <rect width="374" height="64" x="5" y="4" rx="22" fill="url(#gold)" stroke="#fff3ae" stroke-width="3"/>
+ <g clip-path="url(#clip)"><path d="M-80 0H-30L-80 80H-130Z" fill="#fff" opacity=".45"><animateTransform attributeName="transform" type="translate" dur="4s" values="0;0;540;540" keyTimes="0;.3;.8;1" repeatCount="indefinite"/></path></g>
+ <path fill="#351832" d="M66 22L91 36 66 50Z"/>
+ <text fill="#351832" font-family="DejaVu Sans, sans-serif" font-weight="bold" x="201" y="44" font-size="22" text-anchor="middle">WEB’DE OYNA</text>
+ <path d="M307 27l9 9-9 9m11-18 9 9-9 9" fill="none" stroke="#b55916" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+node_modules/
+build/
+.env*
+*.keystore
+*.p12
+*.jks
+*.pem
+*.apk
+*.idsig
+*.log
+local.properties
+.DS_Store
+!releases/*/DraBornPlatform.apk

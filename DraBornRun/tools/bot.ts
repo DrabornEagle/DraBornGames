@@ -1,0 +1,3 @@
+import { getLevel, LEVEL_IDS } from '../src/game/levels/index.ts'; import { solve } from '../src/game/bot.ts';
+const id = process.argv[2]; const lv = getLevel(id); const t0 = performance.now(); let r = solve(lv, { beam: +(process.argv[3] ?? 26) }); if (!r.ok) r = solve(lv, { beam: 90 });
+const last = lv.segs[lv.segs.length - 1]; console.log(`${r.ok ? 'TAMAM' : 'TAKILDI'} ${id.padEnd(9)} süre ${r.time.toFixed(1)}s x ${r.x.toFixed(1)}/${last.x1.toFixed(0)} ${r.seg} göreli ${(r.x - (lv.segs.find(s => s.name === r.seg)?.x0 ?? 0)).toFixed(1)} | ${lv.gems} taş ${lv.prisms} prizma | ${(performance.now() - t0).toFixed(0)}ms ${r.steps} adım`); void LEVEL_IDS;

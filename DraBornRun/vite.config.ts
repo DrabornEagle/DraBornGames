@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite'; import { readFileSync } from 'node:fs';
+const ver = JSON.parse(readFileSync('package.json', 'utf8')).version.replace(/\.0$/, ''); const now = new Date(); const p = (n: number) => String(n).padStart(2, '0'); const build = process.env.DBR_BUILD ?? `${now.getUTCFullYear() % 100}${p(now.getUTCMonth() + 1)}${p(now.getUTCDate())}.${p(now.getUTCHours())}${p(now.getUTCMinutes())}`; process.env.DBR_BUILD = build;
+export default defineConfig(({ command }) => ({ base: './', define: { __BUILD__: JSON.stringify(command === 'build' ? build : 'dev'), __VER__: JSON.stringify(ver) }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500, assetsInlineLimit: 2048 }, server: { host: '127.0.0.1', port: 5199 } }));

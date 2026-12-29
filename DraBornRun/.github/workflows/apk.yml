@@ -1,0 +1,73 @@
+# v0.2 gibi bir etiket gönderilince imzalı APK üretir, varsayılan dalda apk/ klasörüne yazar ve Release açar.
+# Gerekli depo sırları: KEYSTORE_BASE64, KEYSTORE_PASSWORD (docs/GELISTIRME.md)
+name: Android sürümü
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      etiket: { description: 'Sürüm etiketi (ör. v0.2)', required: true }
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ETIKET: ${{ inputs.etiket || github.ref_name }}
+    steps:
+      - name: İmza anahtarı tanımlı mı
+        id: anahtar
+        env:
+          VAR: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "var=$VAR" >> "$GITHUB_OUTPUT"
+          if [ "$VAR" != true ]; then echo '::notice::KEYSTORE_BASE64 sırrı yok, APK burada derlenmedi. docs/GELISTIRME.md dosyasına bak.'; fi
+      - if: steps.anahtar.outputs.var == 'true'
+        uses: actions/checkout@v5
+      - if: steps.anahtar.outputs.var == 'true'
+        uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - if: steps.anahtar.outputs.var == 'true'
+        uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - if: steps.anahtar.outputs.var == 'true'
+        uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: 8.14.3 }
+      - if: steps.anahtar.outputs.var == 'true'
+        run: npm ci && npm test && npm run build
+      - if: steps.anahtar.outputs.var == 'true'
+        run: gradle -p android --no-daemon testSiteDebugUnitTest testPlayDebugUnitTest
+      - if: steps.anahtar.outputs.var == 'true'
+        name: İmza anahtarı
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/drabornrun.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=drabornrun\nkeyPassword=%s\n' "$RUNNER_TEMP/drabornrun.jks" "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > android/keystore.properties
+      - if: steps.anahtar.outputs.var == 'true'
+        run: gradle -p android --no-daemon assembleSiteRelease
+      - if: steps.anahtar.outputs.var == 'true'
+        run: node tools/release.mjs
+      - if: steps.anahtar.outputs.var == 'true'
+        name: apk/ klasörüne yaz
+        env:
+          DAL: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/yeni" && cp -r apk README.md "$RUNNER_TEMP/yeni/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "$DAL" && git checkout -f -B yayin FETCH_HEAD
+          rm -rf apk && cp -r "$RUNNER_TEMP/yeni/apk" apk
+          AD=$(basename apk/*.apk) && sed -i -E "s#raw/HEAD/apk/DraBornRun-v[A-Za-z0-9_.]+\.apk#raw/HEAD/apk/$AD#g" README.md
+          git add -A apk README.md
+          git diff --cached --quiet || { git commit -m "APK $AD" && git push origin "HEAD:$DAL"; }
+      - if: steps.anahtar.outputs.var == 'true'
+        name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$ETIKET" >/dev/null 2>&1 || gh release create "$ETIKET" --title "DraBornRun $ETIKET" --notes-file dist-android/notlar.md
+          gh release upload "$ETIKET" apk/*.apk apk/apk.json --clobber

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1086f9" />
+    <meta
+      name="description"
+      content="DraBorn Platform dünyasında arkadaşlarınla gökyüzü adalarından atla, kristalleri topla ve Ay Canavarı'ndan kaç."
+    />
+    <title>DraBorn Platform • Gökyüzü Macerası</title>
+    <link rel="icon" href="./art/icon.png" />
+    <link rel="manifest" href="./game.webmanifest" />
+    <link rel="preload" href="./art/islands.webp" as="image" />
+    <script type="module" crossorigin src="./assets/index-CHfc4zWc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-9cTmqT9h.css">
+  </head>
+  <body>
+    <main id="launcher">
+      <div class="scenery"></div>
+      <div id="glints"></div>
+      <header>
+        <button class="profile panel" data-act="profile">
+          <span class="avatar"><i class="art a1"></i></span
+          ><span class="account"><strong id="user">Misafir</strong><span id="login">Giriş yap</span></span
+          ><i data-lucide="chevron-right"></i>
+        </button>
+        <div class="tools">
+          <button class="currency panel" data-act="treasure" aria-label="Kristaller ve sandık">
+            <i class="art a5"></i><b id="balance">0</b><span class="plus"><i data-lucide="plus"></i></span>
+          </button>
+          <button class="round panel" data-act="sound" aria-label="Sesi aç veya kapat">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button class="round panel" data-act="settings" aria-label="Ayarlar">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </header>
+      <section class="spot">
+        <h1><img src="./art/title.webp" alt="DraBorn Platform" /></h1>
+        <div class="primary">
+          <button id="play" data-act="play">
+            <svg viewBox="0 0 32 35" aria-hidden="true">
+              <path
+                d="M4 5 Q4 0 9 3 L28 14 Q33 17 28 21 L9 32 Q4 35 4 29Z"
+                fill="white"
+                stroke-linejoin="round"
+              /></svg
+            >OYNA
+          </button>
+          <button id="destination" data-act="levels">
+            <span id="level-label"></span><i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </section>
+      <nav aria-label="Ana menü">
+        <button data-act="levels"><i class="art a0"></i>Bölümler</button>
+        <button data-act="heroes"><i class="art a1"></i>Karakterler</button>
+        <button data-act="friends"><i class="art a2"></i>Arkadaşlar</button>
+        <button data-act="quests"><i class="art a3"></i>Görevler</button>
+        <button data-act="treasure"><i class="art a4"></i>Sandık</button>
+      </nav>
+      <div class="foot">
+        <button id="online" data-act="friends"><i class="pulse"></i><span>Bağlanıyor</span></button
+        ><button data-act="version" id="version">v0.2</button>
+      </div>
+    </main>
+    <div id="world" hidden>
+      <canvas id="game"></canvas>
+      <div id="hud">
+        <div class="hud-left">
+          <button class="round panel" data-act="pause" aria-label="Duraklat">
+            <i data-lucide="pause"></i></button
+          ><button class="room panel" data-act="room"></button>
+        </div>
+        <div class="route panel">
+          <strong id="route-name"></strong>
+          <div class="track"><i></i></div>
+        </div>
+        <div class="hud-right">
+          <span class="score panel"><i class="art a5"></i><b id="gems"></b></span
+          ><span class="timer panel"><i data-lucide="timer"></i><b id="time"></b></span>
+        </div>
+        <div id="danger" hidden>
+          <div id="rear"></div>
+          <span></span>
+        </div>
+        <div id="hint"></div>
+        <div id="keys">
+          WASD / Oklar <b>Koş</b> &nbsp; • &nbsp; Boşluk <b>Zıpla</b> &nbsp; • &nbsp; R <b>Yeniden doğ</b>
+        </div>
+        <div id="stick"><div></div></div>
+        <button id="jump" aria-label="Zıpla"><i data-lucide="arrow-big-up"></i></button>
+      </div>
+    </div>
+    <div id="overlay" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Oynamak için JavaScript’i etkinleştir.</noscript>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+import type { HeroId } from '../game/types.ts'; import { LEVEL_IDS } from '../game/levels/index.ts';
+/** Yerel kayıt; hesap varsa sunucuyla birleştirilir (her alanda iyi olan kazanır) */
+export interface LvRec { b: number; s: number; p: number[]; d: number; n: number }
+export interface SaveData { v: 1; lv: Record<string, LvRec>; gems: number; hero: HeroId; cat: number }
+export interface Settings { mus: number; fx: number; q: -1 | 0 | 1 | 2; shake: boolean; flash: boolean; easy: boolean; lefty: boolean; pad: number; token: string; guest: string; seen: string; tut: boolean; /** Bu cihazda engellenen takma adlar (küçük harf) */ blok: string[] }
+const K1 = 'dbr.kayit', K2 = 'dbr.ayar'; const get = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } }; const put = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const HE = ['alaz', 'lumi', 'granit', 'volt', 'nyx', 'pofu'];
+export const clean = (d: any): SaveData => { const o: SaveData = { v: 1, lv: {}, gems: 0, hero: 'alaz', cat: 0 }; if (!d || typeof d !== 'object') return o; if (HE.includes(d.hero)) o.hero = d.hero; o.gems = Math.max(0, d.gems | 0); o.cat = Math.max(0, d.cat | 0); for (const [k, r] of Object.entries<any>(d.lv ?? {})) if (r && (LEVEL_IDS.includes(k) || k === 'ada' || k.startsWith('gunluk-'))) o.lv[k] = { b: Math.max(0, r.b | 0), s: Math.min(3, Math.max(0, r.s | 0)), p: Array.isArray(r.p) ? r.p.filter(Number.isInteger).slice(0, 20) : [], d: Math.max(0, r.d | 0), n: Math.max(0, r.n | 0) }; return o; };
+export const save = clean(get(K1)); export const set: Settings = { mus: 0.8, fx: 0.9, q: -1, shake: true, flash: true, easy: false, lefty: false, pad: 1, token: '', guest: '', seen: '', tut: false, blok: [], ...(get(K2) ?? {}) }; if (!Array.isArray(set.blok)) set.blok = [];
+const bk = (n: string) => n.replace(/^~/, '').toLocaleLowerCase('tr'); export const isBlocked = (n: string) => set.blok.includes(bk(n));
+export const block = (n: string, on: boolean) => { set.blok = set.blok.filter(x => x !== bk(n)); if (on) set.blok = [...set.blok, bk(n)].slice(-300); keepSet(); };
+export const keep = () => { const days = Object.keys(save.lv).filter(k => k.startsWith('gunluk-')).sort(); while (days.length > 14) delete save.lv[days.shift()!]; put(K1, save); }; export const keepSet = () => put(K2, set);
+export function merge(d: unknown) { const r = clean(d); save.gems = Math.max(save.gems, r.gems); save.cat = Math.max(save.cat, r.cat); for (const [k, v] of Object.entries(r.lv)) { const m = save.lv[k]; if (!m) save.lv[k] = v; else { m.b = m.b && v.b ? Math.min(m.b, v.b) : m.b || v.b; m.s = Math.max(m.s, v.s); m.p = [...new Set([...m.p, ...v.p])]; m.d = Math.max(m.d, v.d); m.n = Math.max(m.n, v.n); } } keep(); }
+export const wipeSave = () => { save.lv = {}; save.gems = 0; save.cat = 0; keep(); };
+export const stars = () => LEVEL_IDS.reduce((a, k) => a + (save.lv[k]?.s ?? 0), 0); export const isOpen = (id: string) => { const i = LEVEL_IDS.indexOf(id); return i <= 0 || (save.lv[LEVEL_IDS[i - 1]]?.s ?? 0) > 0; }; export const nextLevel = () => LEVEL_IDS.find(k => !(save.lv[k]?.s ?? 0)) ?? LEVEL_IDS[LEVEL_IDS.length - 1];
+export const daily = () => 'gunluk-' + new Date().toISOString().slice(0, 10);
+export const fmt = (ms: number) => { const s = ms / 1000; const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(2).padStart(5, '0')}`; };

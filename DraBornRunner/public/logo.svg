@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 324" role="img" aria-label="DraBorn Runner">
+<defs>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".46" stop-color="#fffdf1"/><stop offset=".51" stop-color="#fff"/><stop offset=".53" stop-color="#beeaff"/><stop offset=".91" stop-color="#f8ffff"/><stop offset="1" stop-color="#87cbff"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff9b7"/><stop offset=".18" stop-color="#ffe757"/><stop offset=".5" stop-color="#ffc42c"/><stop offset=".52" stop-color="#ff9913"/><stop offset=".92" stop-color="#ff7416"/><stop offset="1" stop-color="#ffde65"/></linearGradient>
+ <linearGradient id="wind"><stop stop-color="#1596fb"/><stop offset=".5" stop-color="#92ffff"/><stop offset="1" stop-color="#00c7fa"/></linearGradient>
+ <path id="D" d="M-9 -4 L47 0 64 16 64 74 48 90 0 90 0 9ZM23 20V70H36L41 65V25L36 20Z"/>
+ <path id="R" d="M0 0H50L64 14V46L51 58 68 90H41L26 60H23V90H0ZM23 19V41H37L41 37V23L37 19Z"/>
+ <path id="A" d="M-3 90L14 0H51L68 90H44L42 74H23L21 90ZM26 55H39L33 17Z"/>
+ <path id="B" d="M0 0H50L63 13V36L55 43 65 52V76L51 90H0ZM23 18V35H37L41 31V22L37 18ZM23 53V72H38L42 68V57L38 53Z"/>
+ <path id="O" d="M0 15L15 0H50L65 15V75L50 90H15L0 75ZM23 24V66L27 70H38L42 66V24L38 20H27Z"/>
+ <path id="N" d="M0 0H24L45 46 42 0H65V90H42L21 44 23 90H0Z"/>
+ <path id="U" d="M0 0H24V65L28 70H37L41 65V0H65V74L49 90H16L0 74Z"/>
+ <path id="E" d="M0 0H59V20H23V35H52V54H23V70H60V90H0Z"/>
+ <g id="upper" transform="matrix(1.05 0 -.18 1.03 98 61)">
+ <use xlink:href="#D"/><use xlink:href="#R" x="71"/><use xlink:href="#A" x="143"/><use xlink:href="#B" x="215"/><use xlink:href="#O" x="286"/><use xlink:href="#R" x="357"/><use xlink:href="#N" x="429"/>
+ </g>
+ <g id="lower" transform="matrix(1.16 0 -.21 1.08 97 161)">
+ <use xlink:href="#R"/><use xlink:href="#U" x="72"/><use xlink:href="#N" x="145"/><use xlink:href="#N" x="218"/><use xlink:href="#E" x="291"/><use xlink:href="#R" x="358"/>
+ <path d="M394 65L408 55 442 104 399 89Z"/>
+ </g>
+ <path id="spark" d="M0 -28Q2 -3 18 0Q2 2 0 28Q-2 2 -18 0Q-2 -3 0 -28Z"/>
+ <path id="wing" d="M354 41L498 14 467 37 378 49ZM486 40L533 31 514 48H462Z"/>
+</defs>
+<g stroke-linejoin="round" fill-rule="evenodd">
+ <path fill="#102049" d="M29 150L658 137 594 168 602 219 554 207 573 284 342 284 283 310 286 286 42 284 72 251Z"/>
+ <g fill="url(#wind)" stroke="#101e44" stroke-width="5"><use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(700 0) scale(-1 1)"/>
+ <path d="M350 4L380 34 348 64 317 34Z"/></g>
+ <path fill="#fff" d="M350 12L354 31 372 34 349 37 345 53 343 37 326 34 344 30Z"/>
+ <g stroke="#0d173c" stroke-width="22" fill="#102452">
+ <use xlink:href="#upper" y="10"/><use xlink:href="#upper"/><use xlink:href="#lower" y="12"/><use xlink:href="#lower"/></g>
+ <g paint-order="stroke">
+ <use xlink:href="#upper" y="8" stroke="#182658" stroke-width="10" fill="#2775c1"/>
+ <use xlink:href="#upper" y="4" fill="#5fcfff"/>
+ <use xlink:href="#upper" fill="url(#snow)" stroke="white" stroke-width="2"/>
+ <use xlink:href="#lower" y="8" fill="#b03612" stroke="#0d173c" stroke-width="13"/>
+ <use xlink:href="#lower" y="4" fill="#ec4b16"/>
+ <use xlink:href="#lower" fill="url(#gold)" stroke="#ffe978" stroke-width="3"/>
+ </g>
+ <path fill="url(#gold)" stroke="#0d173c" stroke-width="4" d="M81 164L9 151 39 180 78 185ZM76 191L32 185 53 205 73 207ZM596 167L670 146 640 178 592 186ZM590 192L645 185 623 205 586 209Z"/>
+ <path fill="url(#wind)" stroke="#101e44" stroke-width="5" d="M64 302Q260 259 531 280L378 294 402 284Q213 285 64 302Z"/>
+ <g fill="white"><use xlink:href="#spark" x="147" y="62"/><use xlink:href="#spark" x="546" y="163"/><use xlink:href="#spark" transform="translate(206 257) scale(.65)"/></g>
+</g>
+</svg>

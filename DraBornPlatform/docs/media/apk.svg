@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80">
+<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#38cdff"/><stop offset=".48" stop-color="#1ea7ff"/><stop offset=".49" stop-color="#1686fa"/><stop offset="1" stop-color="#166ce2"/></linearGradient></defs>
+<rect x="3" y="6" width="354" height="70" rx="20" fill="#103f92" stroke="#0a254c" stroke-width="5"/>
+<rect x="3" y="3" width="354" height="65" rx="20" fill="url(#fill)" stroke="#0a254c" stroke-width="5"/>
+<path d="M15 17q4-8 16-8h297q11 0 16 8" fill="none" stroke="#95eeff" stroke-width="4" stroke-linecap="round"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" font-size="23" fill="white">
+<path d="M51 21v21m-11-10 11 11 11-11M36 45v6h30v-6" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="84" y="47" fill="#0a428e">ANDROID APK</text><text x="84" y="44">ANDROID APK</text>
+<path d="M302 19l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" opacity=".75"/></g></svg>
