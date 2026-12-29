@@ -1,0 +1,30 @@
+name: Verify Android game launchers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/games-android-check.yml', 'DraBornLand/android/**', 'DraBornVerse/android/**', 'DraBornRunner/android/**', 'DraBornPlatform/android/**', 'DraBornWorld/android/**']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Compile migrated Android clients without signing credentials
+        run: |
+          set -euo pipefail
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platforms;android-36' 'build-tools;36.0.0'
+          (cd DraBornLand && bash android/build.sh --unsigned)
+          (cd DraBornVerse && bash android/build.sh)
+          api="$ANDROID_HOME/platforms/android-35/android.jar"
+          javac --release 8 -encoding UTF-8 -classpath "$api" -d "$RUNNER_TEMP/platform" DraBornPlatform/android/GameActivity.java
+          javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$api:$ANDROID_HOME/build-tools/35.0.0/core-lambda-stubs.jar" -d "$RUNNER_TEMP/runner" DraBornRunner/android/Runner.java
+          javac -source 8 -target 8 -encoding UTF-8 -bootclasspath "$ANDROID_HOME/platforms/android-36/android.jar" -d "$RUNNER_TEMP/world" DraBornWorld/android/src/*.java

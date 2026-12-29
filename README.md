@@ -37,6 +37,8 @@ Her oyun için özgün anahtarı Base64 olarak ve parolayı ayrı ayrı [Actions
 
 ## Aktarım kaydı
 
+[Özgün sürüm notları ve 14 dosyanın SHA-256 kayıtları](./docs/original-game-releases.json)
+
 [İlk aktarım](https://github.com/DrabornEagle/DraBornGames/commit/a6ee8195647f8d2d2f714ca83e596661e0e72c13) dört geliştirme deposunun varsayılan dalındaki tüm dosyaları ve Lands web paketini içerir. Güncel web adresleri ve güncelleme yolları sonraki değişiklikte uyarlandı.
 
 - [World · c8cadf9](https://github.com/DrabornEagle/DraBornWorld/tree/c8cadf99e7770951fe9cce470be94895e91a43f7)

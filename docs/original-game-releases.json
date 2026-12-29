@@ -1,0 +1,132 @@
+[
+  {
+    "game": "DraBornLand",
+    "tag": "v0.1",
+    "title": "DraBorn Land v0.1 · Ay Kırığı",
+    "url": "https://github.com/DrabornEagle/DraBornLand/releases/tag/v0.1",
+    "published": "2026-12-25T23:18:25Z",
+    "notes": "**İlk oynanabilir sürüm · v0.1 · Android sürüm kodu 1**\n\n[Web’de oyna](https://www.draborneagle.com/DraBornLand/) · [APK indir](https://github.com/DrabornEagle/DraBornLand/releases/download/v0.1/DraBornLand-v0.1.apk) · [Kontroller ve başlangıç](https://github.com/DrabornEagle/DraBornLand#ilk-yolculuk)\n\n- Tek oyunculu veya beş kişiye kadar ortak dünya. Kayıt, arkadaş ekleme, sohbet ve hesapla eşitlenen çevrimiçi ilerleme.\n- Hayatta kalma ve yaratıcı mod, dört karakter, dört biyom, beş mağara girişi, altı görev ve 23 üretim tarifi.\n- Gece yaklaşan Ay Canavarı, Buz Ejderi, Kum Hükümdarı ve Yarık Devi. Yaratıcı modda kafatası simgesinden istediğin bossu çağır.\n- Haritada arkadaş takibi, üs belirleme, yakınlaştırma ve yaratıcı modda ışınlanma.\n- Dokunmatik kontroller, Türkçe başlatıcı, özgün müzikler ve savaş efektleri.\n\nAndroid 8 ve üzeri, güncel Android System WebView ve WebGL 2 gerekir. Kurulum için aşağıdaki imzalı APK’yı aç. İlk sürüm küçük arkadaş grupları içindir. Dünya kodunu yalnızca güvendiğin kişilerle paylaş. Parola kurtarma henüz yok. Tek oyunculu kayıtlar cihazda saklanır.\n\nPaket imzası ve paket içeriği doğrulandı. Android 15 yazılım emülatöründe sistem WebView işlemi basit bir test sayfasında da durdu. Fiziksel cihaz doğrulaması henüz yapılmadı. Sorun yaşarsan System WebView ve Chrome’u güncelle veya web sürümünü kullan.\n",
+    "files": [
+      {
+        "file": "DraBornLand/releases/v0.1/DraBornLand-v0.1.apk",
+        "sha256": "1aa5f443e463082e7203cdde51f450ba4351faf6056cc8f429e1199fc74a6789",
+        "size": 3316106
+      },
+      {
+        "file": "DraBornLand/releases/v0.1/DraBornLand-v0.1.apk.sha256",
+        "sha256": "7af06a562ba8054a24108275d3567fc1afb3d160a3f112e862fb5195fe2eb807",
+        "size": 87
+      }
+    ]
+  },
+  {
+    "game": "DraBornVerse",
+    "tag": "v0.1.1",
+    "title": "DraBornVerse v0.1.1 • Şafak Kanatları",
+    "url": "https://github.com/DrabornEagle/DraBornVerse/releases/tag/v0.1.1",
+    "published": "2026-12-26T09:00:19Z",
+    "notes": "[Web’de oyna](https://www.draborneagle.com/DraBornVerse/) · Android 8 ve üzeri · Sürüm kodu 2\n\n## Şafak Üssü’nün üzerinde uç\n\n- **Eğlence modunda** tüy simgesine dokun, ↑ ile yüksel, ↓ ile alçal. Bilgisayarda G ile uçuşu açıp kapat, Boşluk ile yüksel ve Shift ile alçal. Yaratıklar ve bosslar pasif kalır.\n- **Hayatta kalma modunda** haritadaki yeşil çember Şafak Üssü’nün 19 blokluk koruma alanını gösterir. Dışarıda aynı biyomdan en fazla bir düşman seni hedefler. Onu yendikten sonra üç saniye soluklanabilirsin.\n- Yeni lonca mührü, bordo ve altın işlemeli menüler, yenilenen oyun göstergeleri ve harita.\n- **Ayarlar → Görüş açısı (FOV)** ile 50° ve 105° arasında seçim yap. Tercihin cihazda saklanır.\n- **Güncellemeleri denetle** ile GitHub’daki oyun dosyalarını kontrol et. Android’de doğrulanan içerik sonraki açılışta uygulanır.\n\nÖnceki sürümle aynı anahtarla imzalandı. Android’de uygulamayı kaldırmadan aşağıdaki APK’yı kurabilirsin. Ortak dünyaya girmeden önce tüm oyuncuların güncelleme yapmasını öneririz.\n",
+    "files": [
+      {
+        "file": "DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk",
+        "sha256": "a409a21d21ac2063dfb85d1b7fd640544172b2bb46f5cbb812f7f30f41ae3018",
+        "size": 3627918
+      },
+      {
+        "file": "DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk.sha256",
+        "sha256": "ebc454031e5851305161cd517be19099f51fe6da4aaac843aee81bcdf4878535",
+        "size": 90
+      }
+    ]
+  },
+  {
+    "game": "DraBornVerse",
+    "tag": "v0.1",
+    "title": "DraBornVerse v0.1 • Şafak Çağı",
+    "url": "https://github.com/DrabornEagle/DraBornVerse/releases/tag/v0.1",
+    "published": "2026-12-26T08:33:50Z",
+    "notes": "## Şafak Çağı • Auralis’e hoş geldin\n\n[Tarayıcıda oyna](https://www.draborneagle.com/DraBornVerse/)　·　[Android paketini indir](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1/DraBornVerse-v0.1.apk)\n\n- **Birlikte oyna** — Giriş Yap → Kayıt ol. Giriş anahtarını sakla. Arkadaşını oyuncu adıyla ekle ve istek kabul edilince çevrim içi bir dünya aç. Arkadaşın listeden **Katıl** seçeneğini kullanabilir.\n- **Hayatta kal** — Lyra’yla tanış, kristal mağaralarına in, silah üret ve Dişay’a karşı sabaha kadar dayan.\n- **Eğlence** — Sınırsız kaynakla inşa et. Oyun menüsünden Dünya Yutan, Dişay ve Kum Muhafızı’nı çağır.\n- **Güncelle** — Oyun içeriği GitHub’daki `client` dalından alınır. Android’de indirilen paket sonraki açılışta kullanılır. Yeni bir Android uygulama sürümü için APK’yı ayrıca kur.\n\nİlk oynanabilir sürüm. Bir dünyaya en fazla beş oyuncu katılır. Kalabalık bir genel sunucu veya rekabetçi hile koruması içermez. Fiziksel Android cihazında denenmedi.\n\n**Android 8+** · Güncel Android System WebView · WebGL 2 · `com.draborneagle.verse` · v0.1 (1)\n\nİmza sertifikasının SHA-256 özeti\n\n`B3:03:36:BC:9B:F7:CB:46:16:8B:E3:63:B7:A8:F3:7D:52:D1:B0:33:ED:89:64:F4:CF:24:84:60:BE:69:A4:DD`\n",
+    "files": [
+      {
+        "file": "DraBornVerse/releases/v0.1/DraBornVerse-v0.1.apk",
+        "sha256": "bf7da762e91e48e244abb91179226ebd7118639e70d5e66198058fd34c671389",
+        "size": 3615405
+      },
+      {
+        "file": "DraBornVerse/releases/v0.1/DraBornVerse-v0.1.apk.sha256",
+        "sha256": "35dbd6a8467b786a04bbaa4313739b6ebe7d7810192246f67992ac321eb2c19b",
+        "size": 88
+      }
+    ]
+  },
+  {
+    "game": "DraBornRunner",
+    "tag": "v0.1",
+    "title": "DraBorn Runner v0.1 · Gök Adaları",
+    "url": "https://github.com/DrabornEagle/DraBornRunner/releases/tag/v0.1",
+    "published": "2026-12-29T09:45:53Z",
+    "notes": "## DraBorn Runner · Gök Adaları\n\n[Tarayıcıda oyna](https://www.draborneagle.com/DraBornRunner/) • [Android APK](https://github.com/DrabornEagle/DraBornRunner/releases/download/v0.1/DraBornRunner.apk)\n\n- Dokuz bölüm boyunca yandan görünüm, izometrik parkur ve 3D kamera arasında geçiş yap.\n- Kıvılcım, Luna veya Atlas ile adaları keşfet. Akşam çökünce Ay Canavarı’ndan kaç.\n- Bir arkadaşınla aynı dünyaya katıl veya beş kişiye kadar dünya koduyla oyna. Altın mühürleri birlikte topla.\n\nAndroid 8.0 veya üzeri, güncel Android System WebView ve WebGL 2 gerektirir. Paket kimliği `com.draborneagle.drabornrunner` ve sürüm kodu `1`. Uygulama, oyun içeriğini GitHub’dan günceller. Android uygulama güncellemeleri için kurulum onayı gerekir.\n\nv0.1 bir ilk sürümdür. Çevrimiçi hareket ve skorlar istemciye dayanır. Rekabetçi sıralama içermez. İlerleme hesapta, misafir kayıtları cihazda tutulur. Parola kurtarma bu sürümde bulunmuyor.\n",
+    "files": [
+      {
+        "file": "DraBornRunner/releases/v0.1/DraBornRunner-web-v0.1.zip",
+        "sha256": "cae257a81af10116af603286c2f2504f883bb7d5684d2d8f7d16e9341bdd6449",
+        "size": 6380432
+      },
+      {
+        "file": "DraBornRunner/releases/v0.1/DraBornRunner.apk",
+        "sha256": "17361cd554f1a12eebd450d99b1234568e7437924f99e07d988a4527636dbea1",
+        "size": 6625402
+      },
+      {
+        "file": "DraBornRunner/releases/v0.1/DraBornRunner.apk.sha256",
+        "sha256": "d43963c782ad6ac050197139967fcc2e60acdcbe584c01e300568231b46a1727",
+        "size": 84
+      },
+      {
+        "file": "DraBornRunner/releases/v0.1/SHA256SUMS",
+        "sha256": "a518f177d4590688df2c365bba32e666ae5f2408d9b115d19ec5cfc90eb30cbc",
+        "size": 177
+      }
+    ]
+  },
+  {
+    "game": "DraBornPlatform",
+    "tag": "v0.2",
+    "title": "DraBorn Platform v0.2 · Yeni Dünyalar",
+    "url": "https://github.com/DrabornEagle/DraBornPlatform/releases/tag/v0.2",
+    "published": "2026-12-28T18:22:19Z",
+    "notes": "# Yeni Dünyalar\n\n[Web’de oyna](https://www.draborneagle.com/DraBornPlatform/) · [Android APK indir](https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.2/DraBornPlatform.apk)\n\n**Bölümler → Yeni Dünyalar** sekmesinde ilk parkur Fener Limanı hemen açık. Altı yeni parkurla birlikte toplam 12 parkur, 9 kovalamaca ve 8 farklı boss var.\n\n- **Fener Limanı** · Yükselen iskelelerde Fırtına Ejderi’nin ani hamlesini atlat.\n- **Şeker Bulutu** · Pembe jölelerle sıçra, Jöle Kral’ı arkanda bırak.\n- **Mercan Çukuru** · Kristalleri toplayarak Dip Kâbusu’nu yavaşlat.\n- **Batık Kumlar** · Basamaklar batmadan ve Kehribar Akrep hızlanmadan atla.\n- **Neon Ekspres** · Ray Avcısı hızlandıkça yeşil okların üzerinden atlayarak boşlukları aş.\n- **Gök Kovanı** · Peteklerden bal kalkanı al. Zırhlı Kraliçe’ye bir kez yakalanırsan kalkan seni kurtarır.\n\n## Telefon kontrolleri\n\nEkranın **sol yarısında** istediğin yerden sürükleyerek koş. **Sağ yarısında** herhangi bir noktaya dokunarak zıpla. İleri koşarken sağda basılı tutarak art arda zıplayabilirsin. Mola ve oda düğmeleri kendi işlevlerini korur.\n\nİnişten sonra yürüyüş animasyonunun takılması giderildi. Yön çubuğu kısa harekete daha hızlı yanıt verir. Biraz erken veya platformdan ayrıldıktan hemen sonra yapılan zıplamalar da algılanır.\n\n## Güncelleme\n\nAndroid 8+ · v0.2 · Sürüm kodu 2 · `com.draborneagle.platform`\n\nÖnceki sürümle aynı imza kullanıldı. Misafir ilerlemeni korumak için oyunu silmeden yeni APK’yı üzerine kur. Web ve Android açılışta oyun içeriğini GitHub üzerinden denetler. Yeni odalarda birlikte oynamak için iki oyuncunun da güncel içeriği alması gerekir.\n",
+    "files": [
+      {
+        "file": "DraBornPlatform/releases/v0.2/DraBornPlatform.apk",
+        "sha256": "e54643400d8c072c9d7de9749092fc6d5549303f7faafd799dfa554703eda39e",
+        "size": 3914488
+      },
+      {
+        "file": "DraBornPlatform/releases/v0.2/SHA256SUMS.txt",
+        "sha256": "6b4b2c51b5bc948ac64b488a7d3bff3555efc221877e28f6db3fb9ce7c605676",
+        "size": 86
+      }
+    ]
+  },
+  {
+    "game": "DraBornPlatform",
+    "tag": "v0.1",
+    "title": "DraBorn Platform v0.1 · Gökyüzü Macerası",
+    "url": "https://github.com/DrabornEagle/DraBornPlatform/releases/tag/v0.1",
+    "published": "2026-12-28T17:57:36Z",
+    "notes": "## 🦊 DraBorn Platform · Gökyüzü Macerası\n\n[Tarayıcıda oyna](https://www.draborneagle.com/DraBornPlatform/) · [Android APK indir](https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.1/DraBornPlatform.apk)\n\nAltı gökyüzü parkurunda Kıvılcım, Luna, Atlas veya Filiz ile yarış. Arkadaşını oyuncu adıyla ekle, **Katıl** düğmesine bas ya da altı karakterli oda kodunu paylaş. Her dünya beş kişilik.\n\n- 🌙 Kızıl Tutulma ve Yıldız Geçidi'nde Ay Canavarı'nın dişlerinden kaç.\n- 🌋 Magma Atölyesi'nde Kor Girdabı'ndan önce kapıya ulaş.\n- 💎 Kristalleri topla, görevleri tamamla ve özel koşu izleri aç.\n\n**Android 8+** · Güncel Android System WebView ve WebGL 2 gerekir. Uygulama kimliği `com.draborneagle.platform`, sürüm `0.1`, kod `1`.\n\nİlk açılışta oyun içeriği APK içinde hazırdır. Sonraki içerik güncellemeleri GitHub üzerinden alınır. Uygulama paketini değiştiren bir sürüm yayımlandığında yeni APK'yı indirip Android kurulumunu onayla.\n\nMisafir kayıtları cihazda kalır. Kayıtlı oyuncular başka cihazda tekrar giriş yapabilir. Bu sürümde parola sıfırlama yoktur.\n\n**Doğrulama** · İndirdiğin dosyayı SHA256SUMS.txt ile karşılaştırabilirsin. İmza sertifikasının SHA-256 parmak izi `EA:FC:08:5F:83:12:DB:81:16:F6:60:82:0B:6E:FD:6E:FD:59:22:68:BC:01:33:1F:F4:FF:8A:7E:0C:CB:19:4C`.\n",
+    "files": [
+      {
+        "file": "DraBornPlatform/releases/v0.1/DraBornPlatform.apk",
+        "sha256": "052d4d7ab34ff05785e3e7648d505ffa787cf197da00e8ca21e6f86aa0149cc1",
+        "size": 3692510
+      },
+      {
+        "file": "DraBornPlatform/releases/v0.1/SHA256SUMS.txt",
+        "sha256": "d2e1d178bd92056c25f501d4476c09f13f44f134a66188fad08662484f00fb92",
+        "size": 86
+      }
+    ]
+  }
+]
