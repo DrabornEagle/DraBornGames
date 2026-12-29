@@ -164,8 +164,8 @@ const btn = (id, label, cls = '') =>
   '<button class="btn ' + cls + '" data-act="' + id + '">' + label + '</button>'
 const link = (href, label) =>
   '<a class="btn" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>'
-const github = 'https://github.com/DrabornEagle/DraBornPlatform'
-const apk = github + '/releases/latest/download/DraBornPlatform.apk'
+const github = 'https://github.com/DrabornEagle/DraBornGames'
+const apk = github + '/raw/main/downloads/DraBornPlatform.apk'
 const stack = (body) => '<div class="stack">' + body + '</div>'
 const row = (l, r) => '<div class="row card"><div>' + l + '</div>' + r + '</div>'
 const form = (id, body) => '<form class="form" id="' + id + '">' + body + '</form>'

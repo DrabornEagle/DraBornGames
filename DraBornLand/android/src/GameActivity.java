@@ -35,7 +35,7 @@ import java.util.Map;
 public final class GameActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/index.html";
-    private static final String RELEASES = "/DrabornEagle/DraBornLand/releases/";
+    private static final String RELEASES = "/DrabornEagle/DraBornGames/raw/main/downloads/DraBornLand.apk";
     private WebView game;
 
     @Override
@@ -191,7 +191,7 @@ public final class GameActivity extends Activity {
             String path = url.getPath();
             if (HOST.equals(url.getAuthority()) && "/index.html".equals(path)) return false;
             if ("github.com".equals(url.getAuthority()) && path != null &&
-                    path.startsWith(RELEASES) && !path.contains("..")) {
+                    path.equals(RELEASES) && !path.contains("..")) {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, url)
                         .addCategory(Intent.CATEGORY_BROWSABLE));

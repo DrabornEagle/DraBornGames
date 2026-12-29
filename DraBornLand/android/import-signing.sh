@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 backup=${1:?Yedek ZIP dosyasının yolunu girin.}
-repo=DrabornEagle/DraBornLand
+repo=DrabornEagle/DraBornGames
 [[ -f "$backup" ]]
 gh api "repos/$repo/actions/secrets/public-key" > /dev/null
 tmp=$(mktemp -d)
@@ -18,6 +18,6 @@ cert=$(openssl pkcs12 -in "$tmp/drabornland.p12" -passin "file:$tmp/password.txt
   echo 'Bu anahtar v0.1 imzasıyla eşleşmiyor.' >&2
   exit 1
 }
-base64 < "$tmp/drabornland.p12" | tr -d '\r\n' | gh secret set DRA_KEYSTORE_B64 --repo "$repo"
-tr -d '\r\n' < "$tmp/password.txt" | gh secret set DRA_KEYSTORE_PASSWORD --repo "$repo"
+base64 < "$tmp/drabornland.p12" | tr -d '\r\n' | gh secret set DRABORNLAND_KEYSTORE_BASE64 --repo "$repo"
+tr -d '\r\n' < "$tmp/password.txt" | gh secret set DRABORNLAND_KEYSTORE_PASSWORD --repo "$repo"
 echo 'DraBorn Land imzalama anahtarı GitHub Actions için tanımlandı.'

@@ -3,7 +3,7 @@ const android = location.hostname === 'appassets.androidplatform.net'
 const installed = import.meta.env.PROD ? __BUILD_ID__ : null
 async function latest(signal) {
   const r = await fetch(
-    (android ? 'https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/' : './') + 'client.json?m=' +
+    (android ? 'https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornVerse/dist/' : './') + 'client.json?m=' +
       Math.floor(Date.now() / 60000),
     { cache: 'no-store', signal },
   )

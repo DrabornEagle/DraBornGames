@@ -9,7 +9,7 @@ import {classes,portrait,modes} from './rpg.js'
 
 let account, avatar=load('avatar',0), mode='survival', game, busy=false, back, route='', lastRelease
 const native=navigator.userAgent.includes('DraBornLand/')
-const releases='https://github.com/DrabornEagle/DraBornLand/releases'
+const releases='https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornLand.apk'
 const version='0.1'
 const launcher=$('#launcher'), field=$('#playfield'), shade=$('#shade'), panel=$('#panel')
 const actions={}
@@ -114,14 +114,14 @@ actions.toggle=async key=>{
 }
 async function checkVersion(show){
   try{
-    const r=await fetch('https://api.github.com/repos/DrabornEagle/DraBornLand/releases/latest',{cache:'no-store',signal:AbortSignal.timeout(8000)})
+    const r=await fetch('https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/downloads/DraBornLand.json',{cache:'no-store',signal:AbortSignal.timeout(8000)})
     if(!r.ok)throw Error()
     const release=await r.json()
     const tag=release.tag_name.replace(/^v/,'')
     if(!/^\d+\.\d+(\.\d+)?$/.test(tag))throw Error()
     const newer=tag.localeCompare(version,'en',{numeric:true})>0
     const apk=release.assets.find(a=>a.name.endsWith('.apk')&&!a.name.includes('unsigned'))?.browser_download_url
-    lastRelease={tag,newer,apk:apk?.startsWith(releases+'/download/')?apk:null}
+    lastRelease={tag,newer,apk:apk===releases?apk:null}
     if(newer){$('#update').hidden=false;$('#update').textContent='v'+tag+' · Güncelle'}
     if(show)actions.version()
   }catch{if(show)notify('Sürüm bilgisi alınamadı. GitHub sayfasını açabilirsin.')}
@@ -134,7 +134,7 @@ actions.version=()=>{
     <div class="entry"><div>Ay Kırığı · v${version}<small>${native?'Android · 1':'Web'} · DraBornEagle</small></div><img width="55" height="55" src="./icon.png" alt=""></div>
     <p>${r?(r.newer?'Yeni sürüm hazır. Android’de APK dosyasını indirip kurulumu onayla. Web sürümü için oyunu yeniden aç.':'En güncel sürümü kullanıyorsun.'):'Yeni sürümleri GitHub üzerinden kontrol edebilirsin.'}</p>
     ${!native&&r?.newer&&!game?button('refresh','Web sürümünü yenile','RotateCw','gold'):''}
-    <a class="btn gold" href="${esc(r?.apk||releases+'/latest')}" target="_blank" rel="noopener">${icon('Download')} ${r?.apk?'Android için indir · v'+r.tag:'GitHub sürümleri'}</a>
+    <a class="btn gold" href="${esc(r?.apk||releases)}" target="_blank" rel="noopener">${icon('Download')} ${r?.apk?'Android için indir · v'+r.tag:'Android APK indir'}</a>
     ${button('check','Güncellemeleri denetle','RotateCw')}`,game?actions.settings:close)
 }
 if(import.meta.env.PROD)checkVersion(false)

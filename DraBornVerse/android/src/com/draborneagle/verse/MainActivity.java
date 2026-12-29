@@ -58,7 +58,7 @@ public final class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest req){
                 String url=req.getUrl().toString();
                 if(url.startsWith(ORIGIN))return false;
-                if(url.startsWith("https://github.com/DrabornEagle/DraBornVerse/releases/")){
+                if(url.equals("https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk")){
                     try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception ignored){}
                 }
                 return true;

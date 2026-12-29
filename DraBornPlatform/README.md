@@ -3,7 +3,7 @@
   <br><br>
   <a href="https://www.draborneagle.com/DraBornGames/DraBornPlatform/"><img width="43%" src="docs/media/play.svg" alt="Web'de oyna"></a>
   &nbsp;
-  <a href="https://github.com/DrabornEagle/DraBornPlatform/releases/latest/download/DraBornPlatform.apk"><img width="43%" src="docs/media/apk.svg" alt="Android APK indir"></a>
+  <a href="https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornPlatform.apk"><img width="43%" src="docs/media/apk.svg" alt="Android APK indir"></a>
   <br><br>
   <a href="https://github.com/DrabornEagle/DraBornPlatform/releases/tag/v0.2"><img alt="Sürüm 0.2" src="https://img.shields.io/badge/SÜRÜM-v0.2-ffaf1c?style=for-the-badge"></a>
   <img alt="Dünya başına beş oyuncu" src="https://img.shields.io/badge/ÇEVRİMİÇİ-1–5-14a575?style=for-the-badge">

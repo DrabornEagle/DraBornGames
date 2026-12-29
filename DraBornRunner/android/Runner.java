@@ -22,8 +22,8 @@ import org.json.JSONObject;
 public final class Runner extends Activity {
     private static final String HOST="appassets.androidplatform.net";
     private static final String HOME="https://"+HOST+"/";
-    private static final String CHANNEL="https://raw.githubusercontent.com/DrabornEagle/DraBornRunner/client/";
-    private static final String APK="https://github.com/DrabornEagle/DraBornRunner/releases/latest/download/DraBornRunner.apk";
+    private static final String CHANNEL="https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornRunner/dist/";
+    private static final String APK="https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornRunner.apk";
     private WebView web;
     private File active;
     private String build;
@@ -58,7 +58,7 @@ public final class Runner extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest request){
                 Uri uri=request.getUrl();
                 if(uri.toString().startsWith(HOME))return false;
-                if(uri.toString().startsWith("https://github.com/DrabornEagle/DraBornRunner"))external(uri.toString());
+                if((uri.toString().equals(APK) || uri.toString().equals("https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornRunner")))external(uri.toString());
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest request){

@@ -18,7 +18,7 @@ import java.util.concurrent.ExecutorService;
 
 public final class GameActivity extends Activity {
     static final String HOME="https://appassets.androidplatform.net/DraBornPlatform/";
-    static final String REPO="https://raw.githubusercontent.com/DrabornEagle/DraBornPlatform/main/dist/";
+    static final String REPO="https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornPlatform/dist/";
     final ExecutorService updates=Executors.newSingleThreadExecutor();
     WebView web;
     volatile File active;

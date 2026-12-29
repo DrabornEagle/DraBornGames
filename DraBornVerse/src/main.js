@@ -420,7 +420,7 @@ async function action(cmd) {
       location.reload()
       break
     case 'download':
-      window.open('https://github.com/DrabornEagle/DraBornVerse/releases/latest', '_blank', 'noopener')
+      window.open('https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk', '_blank', 'noopener')
       break
     case 'news':
       modal(

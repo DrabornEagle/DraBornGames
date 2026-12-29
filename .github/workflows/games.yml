@@ -1,0 +1,38 @@
+name: DraBornGames clients
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, work/unified-clients-20261229]
+    paths: ['DraBornWorld/**', 'DraBornLand/**', 'DraBornLands/**', 'DraBornCraft/**', 'DraBornVerse/**', 'DraBornRun/**', 'DraBornRunner/**', 'DraBornPlatform/**', 'downloads/**', '.github/workflows/games.yml', '.github/scripts/clients.sh']
+permissions:
+  contents: read
+concurrency:
+  group: clients-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: bash .github/scripts/clients.sh
+      - name: Publish verified clients
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/work/unified-clients-20261229'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Build game clients for $GITHUB_SHA"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

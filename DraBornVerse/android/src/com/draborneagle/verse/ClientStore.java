@@ -10,7 +10,7 @@ import org.json.JSONObject;
 
 /** The current WebView keeps one immutable build for the duration of the session. */
 final class ClientStore {
-    static final String SOURCE = "https://raw.githubusercontent.com/DrabornEagle/DraBornVerse/client/";
+    static final String SOURCE = "https://raw.githubusercontent.com/DrabornEagle/DraBornGames/main/DraBornVerse/dist/";
     private final Context app;
     private final File root;
     private final String active;

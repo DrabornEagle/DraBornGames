@@ -2,7 +2,7 @@
 
 Android 8.0 veya daha yeni bir sürüm, güncel Android System WebView ve WebGL 2 destekli bir cihaz gerekir. APK oyunu yatay, tam ekran açar. Tek oyunculu mod ilk açılışta bile çevrimdışı çalışır. Çevrimiçi dünya ve güncelleme denetimi internet kullanır.
 
-[GitHub Releases](https://github.com/DrabornEagle/DraBornLand/releases/latest) sayfasından imzalı APK dosyasını indirin. Android kurulum ekranında gerekirse indirmeyi yapan tarayıcıya uygulama yükleme izni verin. Güncellerken eski sürümü kaldırmayın. Aynı uygulama kimliği ve aynı imzayla kurulan güncelleme cihazdaki kayıtları korur. Uygulamayı kaldırmak veya verilerini temizlemek yerel dünyaları siler.
+[GitHub Releases](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornLand.apk) sayfasından imzalı APK dosyasını indirin. Android kurulum ekranında gerekirse indirmeyi yapan tarayıcıya uygulama yükleme izni verin. Güncellerken eski sürümü kaldırmayın. Aynı uygulama kimliği ve aynı imzayla kurulan güncelleme cihazdaki kayıtları korur. Uygulamayı kaldırmak veya verilerini temizlemek yerel dünyaları siler.
 
 ## Telefondan sürüm çıkarma
 
@@ -16,12 +16,12 @@ Termux'ta yöneticinin kendi GitHub oturumuyla aşağıdaki adımları bir kez u
 pkg install gh git openssl-tool unzip
 termux-setup-storage
 gh auth login
-git clone https://github.com/DrabornEagle/DraBornLand.git
-cd DraBornLand
+git clone https://github.com/DrabornEagle/DraBornGames.git
+cd DraBornGames/DraBornLand
 bash android/import-signing.sh "$HOME/storage/downloads/DraBornLand-PRIVATE.zip"
 ```
 
-Betik yedekteki sertifikayı doğrular ve yalnızca bu deponun GitHub Actions gizli değişkenlerine `DRA_KEYSTORE_B64` ile `DRA_KEYSTORE_PASSWORD` değerlerini yazar. Bu işlem için depo sırlarını yönetme yetkisi gerekir. Şifreli bir kasadaki yedeği kontrol ettikten sonra telefondaki açık kopyayı kaldırın.
+Betik yedekteki sertifikayı doğrular ve yalnızca bu deponun GitHub Actions gizli değişkenlerine `DRABORNLAND_KEYSTORE_BASE64` ile `DRABORNLAND_KEYSTORE_PASSWORD` değerlerini yazar. Bu işlem için depo sırlarını yönetme yetkisi gerekir. Şifreli bir kasadaki yedeği kontrol ettikten sonra telefondaki açık kopyayı kaldırın.
 
 GitHub'da **Actions → Android APK → Run workflow** ile `main` dalında paket üretebilirsiniz. Elle başlatılan derleme yayın oluşturmaz. İmza ayarları eksikse yalnızca kurulamayan `unsigned` ara çıktısı oluşur. GitHub Actions imzalı APK'yı ancak özgün sertifikayla doğruladıktan sonra `DraBornLand-Android` çıktısına koyar.
 

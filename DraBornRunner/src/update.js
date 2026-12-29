@@ -1,5 +1,5 @@
 export const apk =
-  'https://github.com/DrabornEagle/DraBornRunner/releases/latest/download/DraBornRunner.apk'
+  'https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornRunner.apk'
 export function download() {
   location.assign(apk)
 }

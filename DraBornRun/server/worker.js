@@ -11,7 +11,7 @@ const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; const code = n => [...crypto.getR
 const NICK = /^[\p{L}\p{N}_]{3,16}$/u, HERO = ['alaz', 'lumi', 'granit', 'volt', 'nyx', 'pofu'], ROOM = /^[A-Z2-9]{5}$/, LV = /^[a-z0-9-]{2,24}$/;
 const BAD = ['amk', 'orospu', 'sikis', 'yarrak', 'pezevenk', 'fuck', 'nigger', 'hitler', 'admin', 'moderator'];
 const key = n => n.normalize('NFKC').replace(/[İIı]/g, 'i').toLowerCase(); const hero = h => (HERO.includes(h) ? h : 'alaz');
-const PLAY = 'https://raw.githubusercontent.com/DrabornEagle/DraBornRun/';
+const PLAY = 'https://raw.githubusercontent.com/DrabornEagle/DraBornGames/';
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', m4a: 'audio/mp4', woff2: 'font/woff2', webmanifest: 'application/manifest+json', ico: 'image/x-icon' };
 
 export default {
@@ -20,7 +20,7 @@ export default {
     if (p.startsWith('/api/') || p === '/ws/hub') return env.HUB.getByName('hub').fetch(rq);
     if (p.startsWith('/ws/room/')) { const c = p.slice(9).toUpperCase(); if (!ROOM.test(c)) return E('Oda kodu 5 karakter olmalı.'); return env.ROOM.getByName(c).fetch(rq); }
     if (p === '/' || p === '/oyna') return Response.redirect(u.origin + '/oyna/', 302);
-    if (p.startsWith('/oyna/') && rq.method === 'GET') { let f = p.slice(6) || 'index.html'; if (f.includes('..') || !/^[\w./-]+$/.test(f)) return E('Yok', 404); const ext = f.split('.').pop(); const hot = /index\.html$|version\.json$/.test(f); const r = await fetch(PLAY + (env.REF ?? 'main') + '/dist/' + f, { cf: { cacheTtl: hot ? 60 : 86400, cacheEverything: true } }); if (!r.ok) return E('Bulunamadı', 404); return new Response(r.body, { headers: { 'content-type': MIME[ext] ?? 'application/octet-stream', 'cache-control': hot ? 'public, max-age=60' : 'public, max-age=31536000, immutable', 'x-robots-tag': 'noindex', ...CORS } }); }
+    if (p.startsWith('/oyna/') && rq.method === 'GET') { let f = p.slice(6) || 'index.html'; if (f.includes('..') || !/^[\w./-]+$/.test(f)) return E('Yok', 404); const ext = f.split('.').pop(); const hot = /index\.html$|version\.json$/.test(f); const r = await fetch(PLAY + (env.REF ?? 'main') + '/DraBornRun/dist/' + f, { cf: { cacheTtl: hot ? 60 : 86400, cacheEverything: true } }); if (!r.ok) return E('Bulunamadı', 404); return new Response(r.body, { headers: { 'content-type': MIME[ext] ?? 'application/octet-stream', 'cache-control': hot ? 'public, max-age=60' : 'public, max-age=31536000, immutable', 'x-robots-tag': 'noindex', ...CORS } }); }
     return E('Bulunamadı', 404);
   },
 };
