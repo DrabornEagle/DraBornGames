@@ -2,7 +2,7 @@ name: DraBornGames clients
 on:
   workflow_dispatch:
   push:
-    branches: [main, work/unified-clients-20261229]
+    branches: [main]
     paths: ['DraBornWorld/**', 'DraBornLand/**', 'DraBornLands/**', 'DraBornCraft/**', 'DraBornVerse/**', 'DraBornRun/**', 'DraBornRunner/**', 'DraBornPlatform/**', 'downloads/**', '.github/workflows/games.yml', '.github/scripts/clients.sh']
 permissions:
   contents: read
@@ -23,9 +23,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Validate original Android packages
+        run: |
+          set -euo pipefail
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for apk in downloads/*.apk; do
+            echo "$apk"
+            "$signer" verify --print-certs "$apk"
+          done
       - run: bash .github/scripts/clients.sh
       - name: Publish verified clients
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/work/unified-clients-20261229'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

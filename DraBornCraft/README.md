@@ -12,7 +12,7 @@ Tarayıcıda ve Android'de çalışan, çevrimiçi voksel hayatta kalma + MMORPG
 | ![Boss](docs/boss.jpg) | ![Harita](docs/harita.jpg) |
 
 - **Web:** https://www.draborneagle.com/DraBornGames/DraBornCraft
-- **Android:** [DraBornCraft.apk](https://github.com/DrabornEagle/DraBornGames/raw/main/DraBornCraft/yayin/DraBornCraft.apk)
+- **Android:** [DraBornCraft.apk](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornCraft.apk)
 
 ## Oyunda neler var
 

@@ -2,11 +2,11 @@
 
 Android 8.0 veya daha yeni bir sürüm, güncel Android System WebView ve WebGL 2 destekli bir cihaz gerekir. APK oyunu yatay, tam ekran açar. Tek oyunculu mod ilk açılışta bile çevrimdışı çalışır. Çevrimiçi dünya ve güncelleme denetimi internet kullanır.
 
-[GitHub Releases](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornLand.apk) sayfasından imzalı APK dosyasını indirin. Android kurulum ekranında gerekirse indirmeyi yapan tarayıcıya uygulama yükleme izni verin. Güncellerken eski sürümü kaldırmayın. Aynı uygulama kimliği ve aynı imzayla kurulan güncelleme cihazdaki kayıtları korur. Uygulamayı kaldırmak veya verilerini temizlemek yerel dünyaları siler.
+[DraBornGames](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornLand.apk) sayfasından imzalı APK dosyasını indirin. Android kurulum ekranında gerekirse indirmeyi yapan tarayıcıya uygulama yükleme izni verin. Güncellerken eski sürümü kaldırmayın. Aynı uygulama kimliği ve aynı imzayla kurulan güncelleme cihazdaki kayıtları korur. Uygulamayı kaldırmak veya verilerini temizlemek yerel dünyaları siler.
 
 ## Telefondan sürüm çıkarma
 
-Bu bölüm, mevcut Android kullanıcılarına hizmet veren bağımsız DraBornLand deposunun yayın sürecini anlatır. DraBornGames içindeki test iş akışı APK yayımlamaz. Yerel derleme için aşağıdaki komutları `DraBornGames/DraBornLand` klasöründe çalıştırabilirsin.
+Ortak yayın akışı DraBornGames içindedir.
 
 Derleme GitHub'ın Linux makinesinde yapılır. Telefonda Android SDK gerekmez. Depo yöneticisi ilk kurulumda özel yedeği güvenli bir yerde saklamalıdır. Yedek ZIP hem imza anahtarını hem parolasını içerir. Dosyayı koda, yayınlara veya sohbet eklerine koymayın.
 
@@ -23,16 +23,7 @@ bash android/import-signing.sh "$HOME/storage/downloads/DraBornLand-PRIVATE.zip"
 
 Betik yedekteki sertifikayı doğrular ve yalnızca bu deponun GitHub Actions gizli değişkenlerine `DRABORNLAND_KEYSTORE_BASE64` ile `DRABORNLAND_KEYSTORE_PASSWORD` değerlerini yazar. Bu işlem için depo sırlarını yönetme yetkisi gerekir. Şifreli bir kasadaki yedeği kontrol ettikten sonra telefondaki açık kopyayı kaldırın.
 
-GitHub'da **Actions → Android APK → Run workflow** ile `main` dalında paket üretebilirsiniz. Elle başlatılan derleme yayın oluşturmaz. İmza ayarları eksikse yalnızca kurulamayan `unsigned` ara çıktısı oluşur. GitHub Actions imzalı APK'yı ancak özgün sertifikayla doğruladıktan sonra `DraBornLand-Android` çıktısına koyar.
-
-Yeni sürüm için `android/AndroidManifest.xml` dosyasında `versionCode` sayısını artırın. `versionName` ve başlatıcıdaki sürüm numarasını güncelleyin. Test edilen değişiklikleri `main` dalına gönderdikten sonra yeni etiketi gönderin. Örneğin `versionName="0.2"` ve `versionCode="2"` kullanıyorsanız aşağıdaki komutları çalıştırın.
-
-```bash
-git tag v0.2
-git push origin v0.2
-```
-
-Etiket adı `v` ile başlayıp `versionName` ile birebir eşleşmelidir. Akış yeni bir GitHub sürümü oluşturur ve imzalı APK ile SHA-256 dosyasını ekler. Mevcut bir sürümü değiştirmez. Başlatıcı indirmeyi tarayıcıya yönlendirir. Android kurulum için oyuncunun onayını ister.
+Yeni sürüm için AndroidManifest.xml içindeki versionCode değerini artır, versionName ve başlatıcı sürümünü güncelle. [Ortak Android akışında](../../README.md#android) DraBornLand seç.
 
 ## Yerel derleme
 

@@ -1,0 +1,72 @@
+name: DraBornGames Android
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Oyun
+        required: true
+        type: choice
+        options: [DraBornWorld, DraBornLand, DraBornCraft, DraBornVerse, DraBornRun, DraBornRunner, DraBornPlatform]
+      publish:
+        description: Doğrulanan yeni sürümü downloads klasörüne yayımla
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: games-android
+  cancel-in-progress: false
+jobs:
+  android:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    env:
+      GAME: ${{ inputs.game }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+        if: inputs.game == 'DraBornRun'
+        with:
+          gradle-version: 8.14.3
+      - run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platforms;android-36' 'build-tools;36.0.0'
+          cd "$GAME"
+          npm ci
+          npm test
+          if [[ "$GAME" == DraBornCraft ]]; then (cd app && npm ci); fi
+          if [[ "$GAME" == DraBornRun ]]; then gradle -p android --no-daemon testSiteDebugUnitTest testPlayDebugUnitTest; fi
+          if [[ "$GAME" != DraBornWorld ]]; then npm run build; fi
+      - name: İmzala ve önceki APK ile karşılaştır
+        env:
+          STORE: ${{ secrets[format('{0}_KEYSTORE_BASE64', inputs.game)] }}
+          PASSWORD: ${{ secrets[format('{0}_KEYSTORE_PASSWORD', inputs.game)] }}
+          PUBLISH: ${{ inputs.publish }}
+        run: bash .github/scripts/android.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.game }}-Android
+          path: |
+            downloads/${{ inputs.game }}.apk
+            downloads/SHA256SUMS
+          if-no-files-found: error
+      - if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish verified $GAME APK"
+          gh auth setup-git
+          git push origin HEAD:main

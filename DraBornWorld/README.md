@@ -6,7 +6,7 @@
 
 **AY KIRIĞI &nbsp; · &nbsp; v0.1 &nbsp; · &nbsp; Android ve Web**
 
-[**Tarayıcıda oyna**](https://www.draborneagle.com/DraBornGames/DraBornWorld/) &nbsp; • &nbsp; [**İmzalı APK indir**](https://github.com/DrabornEagle/DraBornGames/raw/refs/heads/main/DraBornWorld/release/DraBornWorld-v0.1.apk) &nbsp; • &nbsp; [**Kaynak ZIP**](https://github.com/DrabornEagle/DraBornGames/archive/refs/heads/main.zip)
+[**Tarayıcıda oyna**](https://www.draborneagle.com/DraBornGames/DraBornWorld/) &nbsp; • &nbsp; [**İmzalı APK indir**](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornWorld.apk) &nbsp; • &nbsp; [**Kaynak ZIP**](https://github.com/DrabornEagle/DraBornGames/archive/refs/heads/main.zip)
 
 ![Ay Kırığı kapak çizimi](web/valley.webp)
 

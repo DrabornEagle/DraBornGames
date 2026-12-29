@@ -5,7 +5,7 @@
     <a href="https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornRunner.apk"><img src="docs/android.svg" width="44%" alt="Android APK indir"></a>
   </p>
   <strong>v0.1　 ◆　 1–5 oyuncu　 ◆　 9 bölüm　 ◆　 3 dev takipçi</strong>
-  <p><a href="https://github.com/DrabornEagle/DraBornRunner/releases/tag/v0.1">Sürüm dosyaları</a>　·　<a href="docs/GELISTIRME.md">Telefondan geliştirme</a>　·　<a href="docs/VERILER.md">Hesap ve veriler</a></p>
+  <p><a href="https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornRunner/releases/v0.1">Sürüm dosyaları</a>　·　<a href="docs/GELISTIRME.md">Telefondan geliştirme</a>　·　<a href="docs/VERILER.md">Hesap ve veriler</a></p>
 </div>
 
 ## Bir sıçrayışta dünya değişir
@@ -46,4 +46,4 @@ Kıvılcım’la çayırdan havalan. Kristal adaya indiğinde kamera döner ve p
 
 Three.js ve WebGL 2 · Cloudflare Workers, SQLite Durable Objects ve WebSocket · Android 8.0+ ve güncel Android System WebView · sürüm kodu **1**.
 
-[Kaynak ve derleme](docs/GELISTIRME.md) · [Güncelleme geçmişi](https://github.com/DrabornEagle/DraBornRunner/actions/workflows/client.yml) · [Bağımlılık lisansları](docs/licenses)
+[Kaynak ve derleme](docs/GELISTIRME.md) · [Güncelleme geçmişi](https://github.com/DrabornEagle/DraBornGames/actions/workflows/games.yml) · [Bağımlılık lisansları](docs/licenses)

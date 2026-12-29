@@ -5,17 +5,17 @@
 1. Mobil tarayıcıdan [DraBornGames içindeki DraBornVerse klasörünü](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse) aç. Birden çok dosyayı [github.dev](https://github.dev/DrabornEagle/DraBornGames/tree/main/DraBornVerse) ile düzenleyebilirsin.
 2. `src/content.js` içinden sınıfları, silahları ve tarifleri düzenle. `src/world.js` araziyi, mağaraları ve görevleri üretir. Görsel parçalar `src/models.js` ve `src/terrain.js` içindedir.
 3. Değişikliği ayrı dalda dene. `DraBornGames/DraBornVerse` içinden `npm ci`, `npm test` ve `npm run build` çalıştır. Test edilen değişikliği `main` dalına birleştir.
-4. Web için güncel kaynaktan derlediğin `dist/` içeriğini aşağıdaki web klasörüne aktar. Kurulu Android uygulamaları bağımsız DraBornVerse deposunun `client` dalını izler. Bu kanalın iş akışı ilgili depoda çalışır.
+4. Ana dalda testler geçince istemci paketi otomatik hazırlanır. Web deposu son paketi saatlik alır. Eski APK’lar önceki kanalı kullanır.
 
 ## Güncellemeler
 
 | Konum | Rolü |
 | --- | --- |
 | [main](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse) | Kaynak kodu, Android kabuğu ve otomatik testler |
-| [client](https://github.com/DrabornEagle/DraBornVerse/tree/client) | İstemci, sürüm bilgisi ve her dosyanın SHA-256 özeti |
-| [packages](https://github.com/DrabornEagle/DraBornVerse/tree/packages) | İmzalı APK, özet ve sertifika doğrulamalı yayın işi |
+| [client](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse/dist) | İstemci, sürüm bilgisi ve her dosyanın SHA-256 özeti |
+| [packages](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse/releases) | İmzalı APK, özet ve sertifika doğrulamalı yayın işi |
 | [DrabornEagle_Web/DraBornGames/DraBornVerse](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornVerse) | Yeni ziyaretçinin aldığı ilk sürüm ve Service Worker |
-| [GitHub Releases](https://github.com/DrabornEagle/DraBornVerse/releases) | Oyuncuların indireceği sürümler |
+| [GitHub Releases](https://github.com/DrabornEagle/DraBornGames/tree/main/downloads) | Oyuncuların indireceği sürümler |
 
 Web, açılışta ve launcher açıkken on dakikada bir kontrol eder. Android açılışta kontrol eder ve indirdiği sürümü sonraki açılışta kullanır. GitHub önbellekleri farklı zamanlarda yenilenebilir. Bir dosya sürüm listesiyle uyuşmuyorsa o paket etkinleştirilmez. Bir sonraki denetimde tekrar denenir. Sağlama özeti, indirilen dosyaların GitHub’daki listeyle tutarlılığını denetler. Depoya yazma yetkisini ve iş akışlarını korumak gerekir.
 
@@ -66,7 +66,7 @@ npm run apk
 
 Özel anahtar **PKCS12** biçiminde, takma adı `drabornverse`. Anahtarı ve parolayı depodan ayrı tut. Yedeklerini şifreli olarak koru. Uygulamayı güncellemek için aynı imza anahtarını kullan. Anahtar belirtilmezse çıktı `out/android/unsigned.apk` olur. Bu dosya doğrudan kurulamaz.
 
-Mobil tarayıcıdan [Android APK](https://github.com/DrabornEagle/DraBornVerse/actions/workflows/android.yml) iş akışı elle başlatılabilir. Varsayılan çıktı imzasızdır. Yalnızca sahibi GitHub Actions sırlarını yapılandırdığında `VERSE_KEYSTORE_BASE64` ve `VERSE_KEYSTORE_PASSWORD` kullanılarak imzalı çıktı üretilir. Sırlar bu depoya dahil edilmedi.
+Android paketi için [ortak yayın rehberine](../../README.md#android) bak.
 
 Yeni Android yayınında `android/AndroidManifest.xml` içindeki `versionCode` değerini artır. Sürüm ve dosya adlarını `scripts/build.mjs`, `android/build.sh`, Android güncelleyicisi ve yayın işlerinde eşleştir. Android paket kurulumu kullanıcının onayına tabidir.
 

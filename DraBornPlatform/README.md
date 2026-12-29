@@ -5,10 +5,10 @@
   &nbsp;
   <a href="https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornPlatform.apk"><img width="43%" src="docs/media/apk.svg" alt="Android APK indir"></a>
   <br><br>
-  <a href="https://github.com/DrabornEagle/DraBornPlatform/releases/tag/v0.2"><img alt="Sürüm 0.2" src="https://img.shields.io/badge/SÜRÜM-v0.2-ffaf1c?style=for-the-badge"></a>
+  <a href="https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornPlatform/releases/v0.2"><img alt="Sürüm 0.2" src="https://img.shields.io/badge/SÜRÜM-v0.2-ffaf1c?style=for-the-badge"></a>
   <img alt="Dünya başına beş oyuncu" src="https://img.shields.io/badge/ÇEVRİMİÇİ-1–5-14a575?style=for-the-badge">
   <img alt="Three.js r180" src="https://img.shields.io/badge/THREE.JS-r180-8c5cff?style=for-the-badge">
-  <a href="https://github.com/DrabornEagle/DraBornPlatform/actions/workflows/platform.yml"><img alt="Oyun derlemesi" src="https://github.com/DrabornEagle/DraBornPlatform/actions/workflows/platform.yml/badge.svg"></a>
+  <a href="https://github.com/DrabornEagle/DraBornGames/actions/workflows/games.yml"><img alt="Oyun derlemesi" src="https://github.com/DrabornEagle/DraBornGames/actions/workflows/games.yml/badge.svg"></a>
 </div>
 
 ## 🦊 DraBorn Platform
@@ -90,7 +90,7 @@ Android 8 ve üzerinde güncel Android System WebView gerekir. Tarayıcıda WebG
 
 Launcher, açılışta GitHub’daki oyun dosyalarını denetler. Yeni içerik indirilemezse önceki paketi kullanır. Android uygulamasının kendisi değiştiğinde yeni APK’yı indirip kurulumu onayla.
 
-[Telefondan geliştirme ve yayın rehberi](docs/MOBIL.md) · [Sürüm notları ve SHA-256](https://github.com/DrabornEagle/DraBornPlatform/releases/tag/v0.2) · [Sorun bildir](https://github.com/DrabornEagle/DraBornPlatform/issues)
+[Telefondan geliştirme ve yayın rehberi](docs/MOBIL.md) · [Sürüm notları ve SHA-256](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornPlatform/releases/v0.2) · [Sorun bildir](https://github.com/DrabornEagle/DraBornGames/issues)
 
 <details>
 <summary>Teknik yapı ve gizlilik</summary>

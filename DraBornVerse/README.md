@@ -5,12 +5,12 @@
 <br/><br/>
 
 <a href="https://www.draborneagle.com/DraBornGames/DraBornVerse/"><img src="https://img.shields.io/badge/WEB-HEMEN%20OYNA-ffc452?style=for-the-badge&amp;labelColor=2a1b18" alt="Tarayıcıda oyna" /></a>
-<a href="https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk"><img src="https://img.shields.io/badge/ANDROID-APK%20%C4%B0ND%C4%B0R-edc789?style=for-the-badge&amp;logo=android&amp;logoColor=edc789&amp;labelColor=2a1b18" alt="Android APK indir" /></a>
-<a href="https://github.com/DrabornEagle/DraBornVerse/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/%C5%9EAFAK%20KANATLARI-v0.1.1-ee8564?style=for-the-badge&amp;labelColor=2a1b18" alt="Sürüm notları" /></a>
+<a href="https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk"><img src="https://img.shields.io/badge/ANDROID-APK%20%C4%B0ND%C4%B0R-edc789?style=for-the-badge&amp;logo=android&amp;logoColor=edc789&amp;labelColor=2a1b18" alt="Android APK indir" /></a>
+<a href="https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse/releases/v0.1.1"><img src="https://img.shields.io/badge/%C5%9EAFAK%20KANATLARI-v0.1.1-ee8564?style=for-the-badge&amp;labelColor=2a1b18" alt="Sürüm notları" /></a>
 
 ### Güneş batmadan köprüden geç. Dişay doğduğunda gökyüzünü izle.
 
-**[Web’de oyna](https://www.draborneagle.com/DraBornGames/DraBornVerse/)**　 · 　**[Android v0.1.1 indir](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk)**　 · 　**[Geliştirici rehberi](docs/GELISTIRME.md)**
+**[Web’de oyna](https://www.draborneagle.com/DraBornGames/DraBornVerse/)**　 · 　**[Android v0.1.1 indir](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk)**　 · 　**[Geliştirici rehberi](docs/GELISTIRME.md)**
 
 </div>
 
@@ -78,9 +78,9 @@ WebGL 2 destekli modern tarayıcı veya Android 8+ ve güncel Android System Web
 
 İlk sürüm, 160 × 160 × 64 blokluk sabit bir dünyada arkadaş grupları için tasarlandı. Seviye ve görev sistemi mevcut. Yaratık simülasyonunu bağlı oyunculardan biri yürütür. Rekabetçi hile önleme, e-posta ile anahtar kurtarma ve sınırsız dünya desteği yoktur.
 
-Tarayıcı güncellemeleri oyunla aynı web klasöründen alır. Android başlatıcısı [istemci paketlerini](https://github.com/DrabornEagle/DraBornVerse/tree/client) denetler. İstediğin zaman **Güncellemeleri denetle** düğmesine basabilirsin. Küçük ekranlarda dönen oklar simgesini kullan. Dosyalar doğrulanınca web’de **Şimdi yenile** seçeneğine dokun. Android’de uygulamayı tamamen kapatıp aç. Yerel Android kabuğu değiştiğinde [yeni APK](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk) ayrıca kurulur.
+Tarayıcı güncellemeleri oyunla aynı web klasöründen alır. Android başlatıcısı [istemci paketlerini](https://github.com/DrabornEagle/DraBornGames/tree/main/DraBornVerse/dist) denetler. İstediğin zaman **Güncellemeleri denetle** düğmesine basabilirsin. Küçük ekranlarda dönen oklar simgesini kullan. Dosyalar doğrulanınca web’de **Şimdi yenile** seçeneğine dokun. Android’de uygulamayı tamamen kapatıp aç. Yerel Android kabuğu değiştiğinde [yeni APK](https://github.com/DrabornEagle/DraBornGames/raw/main/downloads/DraBornVerse.apk) ayrıca kurulur.
 
-[İmzalı APK özeti](https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk.sha256) · [Web dosyaları](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornVerse) · [Sunucu sağlık kontrolü](https://drabornverse.draborneagle.workers.dev/health)
+[İmzalı APK özeti](https://github.com/DrabornEagle/DraBornGames/raw/main/DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk.sha256) · [Web dosyaları](https://github.com/DrabornEagle/DrabornEagle_Web/tree/main/DraBornGames/DraBornVerse) · [Sunucu sağlık kontrolü](https://drabornverse.draborneagle.workers.dev/health)
 
 </details>
 
