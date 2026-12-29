@@ -46,7 +46,7 @@ unset PASSWORD
 [[ ${#apk[@]} == 1 && -s "$apk" ]]
 tools="$ANDROID_HOME/build-tools/36.0.0"
 original="../downloads/$GAME.apk"
-cert() { "$tools/apksigner" verify --print-certs "$1" | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/{print $NF}'; }
+cert() { "$tools/apksigner" verify --print-certs "$1" | awk '/certificate SHA-256 digest:/{print $NF}' | sort -u; }
 metadata() { "$tools/aapt" dump badging "$1" | sed -n "s/^package: name='\([^']*\)' versionCode='\([0-9]*\)' versionName='\([^']*\)'.*/\1 \2 \3/p"; }
 previous=$(cert "$original")
 current=$(cert "$apk")

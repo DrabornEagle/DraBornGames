@@ -21,7 +21,8 @@ jobs:
       - name: Compile migrated Android clients without signing credentials
         run: |
           set -euo pipefail
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platforms;android-36' 'build-tools;36.0.0'
+          sdkmanager=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | sort -V | tail -1)
+          "$sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'platforms;android-36' 'build-tools;36.0.0'
           (cd DraBornLand && bash android/build.sh --unsigned)
           (cd DraBornVerse && bash android/build.sh)
           api="$ANDROID_HOME/platforms/android-35/android.jar"
