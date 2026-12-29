@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#121e45" />
+    <meta
+      name="description"
+      content="Boyutlar arasında koş, gök adalarını keşfet ve Ay Canavarı’ndan arkadaşlarınla kaç."
+    />
+    <title>DraBorn Runner</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="preload" href="./skybound.png" as="image" />
+    <script type="module" crossorigin src="./assets/index-DcICHHLf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvZVf1zX.css">
+  </head>
+  <body>
+    <main id="launcher">
+      <div id="backdrop"></div>
+      <div id="embers"></div>
+      <header>
+        <button class="glass" id="account" data-action="account">
+          <img src="./icon.svg" alt="" /><span
+            ><strong id="user">Misafir</strong
+            ><small id="sign">Giriş yap <i data-lucide="chevron-right"></i></small
+          ></span>
+        </button>
+        <div class="tools">
+          <button class="circle" data-action="friends" aria-label="Arkadaşlar">
+            <i data-lucide="users"></i>
+          </button>
+          <button class="circle" data-action="sound" id="sound" aria-label="Ses">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button class="circle" data-action="settings" aria-label="Ayarlar">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </header>
+      <section id="title">
+        <div id="emblem"><img src="./logo.svg" alt="DraBorn Runner" /><span></span></div>
+        <div id="menu">
+          <button data-action="play" class="primary" id="play">
+            <i data-lucide="play"></i>OYNA<i data-lucide="chevrons-right"></i>
+          </button>
+          <div class="row">
+            <button class="glass slot" data-action="characters">
+              <i data-lucide="shirt"></i>Karakterler
+            </button>
+            <button class="glass slot" data-action="map"><i data-lucide="map"></i>Bölümler</button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div id="status">
+          <i data-lucide="signal"></i><span id="online">Bağlanıyor</span><b></b
+          ><span id="version">v0.1</span>
+        </div>
+        <div class="footButtons">
+          <button data-action="android" class="glass download" id="android">
+            <i data-lucide="download"></i>Android APK
+          </button>
+          <button data-action="friends" class="glass download party">
+            <i data-lucide="user-round-plus"></i>Arkadaşlar
+          </button>
+        </div>
+      </footer>
+    </main>
+    <section id="game" hidden>
+      <div id="scene"></div>
+      <div id="labels"></div>
+      <div class="hud">
+        <div class="glass" id="stage"><span id="stageno"></span><strong id="stageName"></strong></div>
+        <div id="score" class="glass"><b>◆</b><span id="crystals">0 / 10</span></div>
+        <button class="circle" hidden data-action="overhead" id="mapView" aria-label="Ada haritası (M)">
+          <i data-lucide="map"></i>
+        </button>
+        <button class="glass" id="party" data-action="party">
+          <i data-lucide="users"></i><span id="count">1</span>
+        </button>
+        <button class="circle" data-action="pause" aria-label="Duraklat">
+          <i data-lucide="pause"></i>
+        </button>
+      </div>
+      <div id="progress"><div></div></div>
+      <div id="bossWarning" hidden></div>
+      <div id="objective"></div>
+      <div id="guide"></div>
+      <div id="controls">
+        <div id="pad"><span></span></div>
+        <button id="dash" aria-label="Atıl"><i data-lucide="zap"></i></button
+        ><button id="jump" aria-label="Zıpla"><i data-lucide="arrow-big-up"></i></button>
+      </div>
+      <div id="flash"></div>
+    </section>
+    <div id="veil" hidden><section role="dialog" aria-modal="true" class="panel" id="panel"></section></div>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

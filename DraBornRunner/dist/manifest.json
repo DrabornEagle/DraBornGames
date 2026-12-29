@@ -1,0 +1,83 @@
+{
+  "build": "f199ec03ce51f5b7fc57",
+  "version": "0.1",
+  "nativeCode": 1,
+  "files": {
+    "app.webmanifest": {
+      "sha256": "cc661f7fa9ea72e9999490ef637a86c06cc8a5b452e0ee3a8d8d814e1067e897",
+      "size": 242
+    },
+    "dawn.mp3": {
+      "sha256": "cf5063ad94289820e3d59a03bdd726bc67ca3460ccd021a98b2ac2563be6df5d",
+      "size": 1137404
+    },
+    "hunt.mp3": {
+      "sha256": "b1d56a1a838d06f572da402790f6255ba5435bc80c19e547d224467d0258bae5",
+      "size": 790316
+    },
+    "icon.png": {
+      "sha256": "ca0b5d35b5bb99d9a64b3bc404d3f411cb5f2445d685f80b611414be552f853f",
+      "size": 42251
+    },
+    "icon.svg": {
+      "sha256": "e4e85c828d2676663f2add7a813741d9a3136e9ab595f15d1b4414a5898fe67a",
+      "size": 905
+    },
+    "index.html": {
+      "sha256": "24cc64fddc88f9c9f58bf374624f415e71274a6aefba90dab7c314ababf77bbe",
+      "size": 4223
+    },
+    "islands.png": {
+      "sha256": "09b2b86535c732741480d14e7e6c5ebe8191a9256d9d350f8296a773ad8d57b0",
+      "size": 1782340
+    },
+    "logo.svg": {
+      "sha256": "3dcd1ee4efa30c1775b6710bf658dc216940f40f7d1af73ac5e244fbf60a73f0",
+      "size": 3821
+    },
+    "skybound.png": {
+      "sha256": "dc10e9c30931ac4fcbd0ecb4ebc88147ec45be9c3911e9806e673a858a643b28",
+      "size": 2523083
+    },
+    "assets/index-CvZVf1zX.css": {
+      "sha256": "15c056921078a621812b00d8cdece6585d3f9c815c29f892bcf951470664c0b4",
+      "size": 15261
+    },
+    "assets/index-DcICHHLf.js": {
+      "sha256": "8d331a224ea5e0b76a98d93cd9c901ef1a4a30bd11ef0607f55b573e5b1f02a5",
+      "size": 37526
+    },
+    "assets/lilita-one-latin-400-normal-DJTEF1DC.woff2": {
+      "sha256": "250ffbe676bc8cf5aa75f77f7fd28854fd58c4959a1be6f06502b64e8aacc020",
+      "size": 10388
+    },
+    "assets/nunito-sans-cyrillic-ext-wght-normal-DuKkhAmV.woff2": {
+      "sha256": "f8f1534c0b4be61c96f54fd37d7c9ec850f55c4878c533c681c64f712aa9ef3e",
+      "size": 20852
+    },
+    "assets/nunito-sans-cyrillic-wght-normal-Ce4o7RGz.woff2": {
+      "sha256": "4d06a9fc97e69123f741e73cf156afb6c94410ecdf14c5059630ccc9fc3d5968",
+      "size": 15740
+    },
+    "assets/nunito-sans-extra-wght-normal-DqVlWZh5.woff2": {
+      "sha256": "2250406b338fd553d66ae74f67313e6dbd73beac182c709260a2361f0f6b8d17",
+      "size": 9908
+    },
+    "assets/nunito-sans-latin-ext-wght-normal-CSAaDM0j.woff2": {
+      "sha256": "267e7a08e19bd4fb274c971fc12d0bcf37ec1227e054ddfa78cae7a0692dc5cb",
+      "size": 26228
+    },
+    "assets/nunito-sans-latin-wght-normal-Cm09KY_R.woff2": {
+      "sha256": "f43d0a4a53392af6fd9aff920b0b66a7e377bb5722e0d099655d219843267db4",
+      "size": 33376
+    },
+    "assets/nunito-sans-vietnamese-wght-normal-CgnIjaRt.woff2": {
+      "sha256": "bb667ae7879f376dd1301f3b315f6f8e31b65aaa30d5b48ee93a6c8f647c9c14",
+      "size": 9804
+    },
+    "assets/view-CyTMoqhV.js": {
+      "sha256": "90aa50d027fc99136e9cf69f5edfdb352c2fea8ea29de3c2fc8e7544a6a9c9bb",
+      "size": 508206
+    }
+  }
+}
