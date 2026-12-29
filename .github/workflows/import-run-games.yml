@@ -1,0 +1,27 @@
+name: Import verified game snapshots
+on:
+  push:
+    branches: ['work/import-run-games-20261229']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: c56fdac5d336d918aac24a418192a8aef5e704c5
+      - name: Import exact original file trees without running game code
+        run: |
+          set -euo pipefail
+          import_game() {
+            local name="$1" rev="$2" tree="$3"
+            git fetch --depth=1 --no-tags "https://github.com/DrabornEagle/$name.git" "$rev"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$tree"
+            git read-tree --prefix="$name/" "$rev^{tree}"
+          }
+          import_game DraBornRun ca6694b6a873bad04f632b0164ed0fcf4bbfc346 fee8d9a505ac87e9b09bcfd2081033e49558b2d3
+          import_game DraBornRunner fc771f8c3807d96dda56310201a1c22b69e93d10 90a8fd9a526ae6b9aa669d96aca39f7539053ffa
+          import_game DraBornPlatform a04360198e18fe78d0f2a32b7f679bae3bb0d287 4f5b6694963d7770db358274d0fbe4a7ddc5d4e3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Import original project snapshots for Run, Runner and Platform"
+          git push origin HEAD:refs/heads/import/run-games-20261229
