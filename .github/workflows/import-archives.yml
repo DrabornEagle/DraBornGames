@@ -1,0 +1,48 @@
+name: Verify game archives
+on:
+  push:
+    branches: [work/unified-import-20261229]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 9ddb81c17c3a5ec7b6f0f860259e8b135fbcb374
+      - run: |
+          set -euo pipefail
+          while read -r digest target url; do
+            mkdir -p "$(dirname "$target")"
+            curl -fLsS --retry 3 "$url" -o "$target"
+            echo "$digest  $target"|sha256sum -c -
+            git add -f -- "$target"
+          done <<'RELEASES'
+          1aa5f443e463082e7203cdde51f450ba4351faf6056cc8f429e1199fc74a6789 DraBornLand/releases/v0.1/DraBornLand-v0.1.apk https://github.com/DrabornEagle/DraBornLand/releases/download/v0.1/DraBornLand-v0.1.apk
+          7af06a562ba8054a24108275d3567fc1afb3d160a3f112e862fb5195fe2eb807 DraBornLand/releases/v0.1/DraBornLand-v0.1.apk.sha256 https://github.com/DrabornEagle/DraBornLand/releases/download/v0.1/DraBornLand-v0.1.apk.sha256
+          a409a21d21ac2063dfb85d1b7fd640544172b2bb46f5cbb812f7f30f41ae3018 DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk
+          ebc454031e5851305161cd517be19099f51fe6da4aaac843aee81bcdf4878535 DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk.sha256 https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1.1/DraBornVerse-v0.1.1.apk.sha256
+          bf7da762e91e48e244abb91179226ebd7118639e70d5e66198058fd34c671389 DraBornVerse/releases/v0.1/DraBornVerse-v0.1.apk https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1/DraBornVerse-v0.1.apk
+          35dbd6a8467b786a04bbaa4313739b6ebe7d7810192246f67992ac321eb2c19b DraBornVerse/releases/v0.1/DraBornVerse-v0.1.apk.sha256 https://github.com/DrabornEagle/DraBornVerse/releases/download/v0.1/DraBornVerse-v0.1.apk.sha256
+          cae257a81af10116af603286c2f2504f883bb7d5684d2d8f7d16e9341bdd6449 DraBornRunner/releases/v0.1/DraBornRunner-web-v0.1.zip https://github.com/DrabornEagle/DraBornRunner/releases/download/v0.1/DraBornRunner-web-v0.1.zip
+          17361cd554f1a12eebd450d99b1234568e7437924f99e07d988a4527636dbea1 DraBornRunner/releases/v0.1/DraBornRunner.apk https://github.com/DrabornEagle/DraBornRunner/releases/download/v0.1/DraBornRunner.apk
+          d43963c782ad6ac050197139967fcc2e60acdcbe584c01e300568231b46a1727 DraBornRunner/releases/v0.1/DraBornRunner.apk.sha256 https://github.com/DrabornEagle/DraBornRunner/releases/download/v0.1/DraBornRunner.apk.sha256
+          a518f177d4590688df2c365bba32e666ae5f2408d9b115d19ec5cfc90eb30cbc DraBornRunner/releases/v0.1/SHA256SUMS https://github.com/DrabornEagle/DraBornRunner/releases/download/v0.1/SHA256SUMS
+          e54643400d8c072c9d7de9749092fc6d5549303f7faafd799dfa554703eda39e DraBornPlatform/releases/v0.2/DraBornPlatform.apk https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.2/DraBornPlatform.apk
+          6b4b2c51b5bc948ac64b488a7d3bff3555efc221877e28f6db3fb9ce7c605676 DraBornPlatform/releases/v0.2/SHA256SUMS.txt https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.2/SHA256SUMS.txt
+          052d4d7ab34ff05785e3e7648d505ffa787cf197da00e8ca21e6f86aa0149cc1 DraBornPlatform/releases/v0.1/DraBornPlatform.apk https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.1/DraBornPlatform.apk
+          d2e1d178bd92056c25f501d4476c09f13f44f134a66188fad08662484f00fb92 DraBornPlatform/releases/v0.1/SHA256SUMS.txt https://github.com/DrabornEagle/DraBornPlatform/releases/download/v0.1/SHA256SUMS.txt
+          RELEASES
+          mkdir -p downloads
+          cp DraBornLand/releases/v0.1/DraBornLand-v0.1.apk downloads/DraBornLand.apk
+          cp DraBornVerse/releases/v0.1.1/DraBornVerse-v0.1.1.apk downloads/DraBornVerse.apk
+          cp DraBornRunner/releases/v0.1/DraBornRunner.apk downloads/DraBornRunner.apk
+          cp DraBornPlatform/releases/v0.2/DraBornPlatform.apk downloads/DraBornPlatform.apk
+          cp DraBornCraft/yayin/DraBornCraft.apk downloads/DraBornCraft.apk
+          cp DraBornRun/apk/DraBornRun-v0.1.apk downloads/DraBornRun.apk
+          cp DraBornWorld/release/DraBornWorld-v0.1.apk downloads/DraBornWorld.apk
+          (cd downloads; sha256sum *.apk > SHA256SUMS)
+          git add -f downloads
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Consolidate original game APKs, release archives and checksums'
+          git push origin HEAD:refs/heads/import/unified-20261229
